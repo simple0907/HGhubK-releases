@@ -8,7 +8,7 @@
       "description": "分类视频 · 在线搜索",
       "api": 1,
       "adult": true,
-      "repo": "simple0907/KGhub-module-beabox",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "98be3c417324a7a604f85fb248324ef1783fa9533c2badb2aa5272de19ec7fce",
@@ -22,7 +22,7 @@
       "description": "分类视频 · 在线搜索 · 1080P/720P",
       "api": 1,
       "adult": true,
-      "repo": "simple0907/KGhub-module-chaoliu",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "105f5af97e2851de8cba1b85f3889b60fa081f32d9561f1af6f352a3ff7341c4",
@@ -36,7 +36,7 @@
       "description": "分类视频 · 在线搜索",
       "api": 1,
       "adult": true,
-      "repo": "simple0907/KGhub-module-dsd",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "9da42a81496e42a74ae7d894da5f8fad2fc0d46e0b4f51a28eb85549b1f1df2f",
@@ -50,7 +50,7 @@
       "description": "AI 短剧 · 分类浏览 · 在线搜索",
       "api": 1,
       "adult": true,
-      "repo": "simple0907/KGhub-module-duanju-one",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "3f3e8f3b3dd8a584db074a2db41c9719caa0332a7cbb926c92c01b8265b6d52e",
@@ -64,7 +64,7 @@
       "description": "鬼片 · 电视剧 · 动漫",
       "api": 1,
       "adult": false,
-      "repo": "simple0907/KGhub-module-guipian",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "fb94de98e30a6d8e940c6bd67e0c7c6f2dfdc48e264f1bf8fcaa724a0961959a",
@@ -78,7 +78,7 @@
       "description": "分类视频 · 在线搜索 · 多清晰度",
       "api": 1,
       "adult": true,
-      "repo": "simple0907/KGhub-module-hanime1",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "8bd0ec5cc2f2f4cb3a6c228c2c826c63f10254aa23fbcd90e35c75660ca544a4",
@@ -92,7 +92,7 @@
       "description": "韩剧 · 韩国电影 · 综艺动漫",
       "api": 1,
       "adult": false,
-      "repo": "simple0907/KGhub-module-hanxiaoquan",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "c8cb1bdc705c6ce7680d4c71b13158d520e083c8fa4b809b6eab81e6d46ea014",
@@ -106,7 +106,7 @@
       "description": "分类短剧 · 在线搜索",
       "api": 1,
       "adult": true,
-      "repo": "simple0907/KGhub-module-heitao",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "28239aa2bbdc649365569a7d6a7c2fb7f6100bf56dec64185a31a7901067b560",
@@ -120,7 +120,7 @@
       "description": "短剧 · 漫剧 · AI 剧 · 听书",
       "api": 1,
       "adult": false,
-      "repo": "simple0907/KGhub-module-hongguo",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "c5bbfb90f470111d66a9050f36c3922681c54315db6bd390343b1d7c84ada057",
@@ -134,7 +134,7 @@
       "description": "精选短剧",
       "api": 1,
       "adult": true,
-      "repo": "simple0907/KGhub-module-huangdou",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "a2209a723c80deec2a43dffecba33c3db888226dbb21bee61a648e0a8251f8c5",
@@ -148,7 +148,7 @@
       "description": "旧 API 剧库",
       "api": 1,
       "adult": true,
-      "repo": "simple0907/KGhub-module-huangguo-old",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "7046a1ef269e7cf7fb75deba32e660d261eae9f684750898d0c6be3d22d07857",
@@ -162,7 +162,7 @@
       "description": "视频剧集",
       "api": 1,
       "adult": true,
-      "repo": "simple0907/KGhub-module-huangguo-video",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "6257b52d07144e70db1c339b5d029eef9b3858e54ad98a25ab79038342c01803",
@@ -176,7 +176,7 @@
       "description": "AI 短剧",
       "api": 1,
       "adult": true,
-      "repo": "simple0907/KGhub-module-huangguoai",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "46494e97243a7a5658fefdd0000c392d5362cd19ad74af456a499fc7db006d30",
@@ -190,7 +190,7 @@
       "description": "热门 · 最新 · 分类短剧",
       "api": 1,
       "adult": true,
-      "repo": "simple0907/KGhub-module-huangju",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "b4ab211e52cd245b266c82b14230fa127e914be4d24629f7547b0befc4f160a0",
@@ -204,7 +204,7 @@
       "description": "全网聚合影视源 · 多线路",
       "api": 1,
       "adult": false,
-      "repo": "simple0907/KGhub-module-ikanbot",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "da862af4708056495b61b626977d3e3092d9b0cdc4fb1faeddbc650b61686f70",
@@ -218,7 +218,7 @@
       "description": "推荐 · 分类短剧 · 在线搜索",
       "api": 1,
       "adult": true,
-      "repo": "simple0907/KGhub-module-jinguoduanju",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "f66d4e4496277750f3165ea5ca70c0e6377eff66cb28c63cf8ce2c40037202c5",
@@ -232,7 +232,7 @@
       "description": "分类视频 · 在线搜索",
       "api": 1,
       "adult": true,
-      "repo": "simple0907/KGhub-module-missav",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "fb83f308ac4a33941a55a672afd8908eecc4aa6c888135dfeecde1d199059841",
@@ -246,7 +246,7 @@
       "description": "番剧 · 剧场动画 · 特摄",
       "api": 1,
       "adult": false,
-      "repo": "simple0907/KGhub-module-sorani",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "c1d8b3463c4efc47fae5649b29459493a3a0ecff5591316a64611e889ab34ecd",
@@ -260,7 +260,7 @@
       "description": "泰剧 · 泰影 · 华语 · 短剧",
       "api": 2,
       "adult": false,
-      "repo": "simple0907/KGhub-module-taiquan",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "a63b162573fbdf2831978c71f071fbcad0577dc927b2086a646cd96ef0fd988f",
@@ -274,7 +274,7 @@
       "description": "分类短剧 · 在线搜索",
       "api": 1,
       "adult": true,
-      "repo": "simple0907/KGhub-module-yeguo",
+      "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.1",
       "sha256": {
         "manifest.json": "270001169344c99ff659eb36349642be73fc2bfced192b0e3c236828c395d747",

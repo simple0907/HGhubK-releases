@@ -1,0 +1,23 @@
+{
+  "id": "beabox",
+  "name": "笔盒",
+  "version": "0.0.0.1",
+  "description": "分类视频 · 在线搜索",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "bh4066.top",
+    "beabox.cc",
+    "beabox.live",
+    "*.538fd3d70.top",
+    "*.cdn2020.com",
+    "*.hpmmzb.cn",
+    "*.cmecloud.cn"
+  ],
+  "capabilities": [
+    "search"
+  ],
+  "baseUrl": "https://bh4066.top",
+  "allowEmptyCatalog": true
+}

@@ -345,11 +345,15 @@ function parseList(st, html) {
 
 function chaoliuNormTitle(title) {
   let t = String(title || "");
+  t = t.replace(/_/g, " ").replace(/\u3000/g, " ");
+  t = t.replace(/[\[\]【】()（）]/g, " ");
   t = t.replace(/\s*[#＃]\s*\d+/g, "");
   t = t.replace(/第\s*\d+\s*[巻話话剧卷]/g, "");
   t = t.replace(/(?:上|中|下)[巻卷]/g, "");
-  t = t.replace(/(?:前|中|後|后)編/g, "");
+  t = t.replace(/(?:前|中|後|后)[編篇]/g, "");
   t = t.replace(/\s*part\s*\d+/gi, "");
+  t = t.replace(/\s*file\s*\.?\s*\d+/gi, "");
+  t = t.replace(/\.\s*\d+(?=\s|$)/g, "");
   return t.replace(/\s+/g, " ").trim();
 }
 
@@ -671,8 +675,26 @@ function catalogPage(page, category) {
   let type = String(category || "chinese").trim();
   if (!validCategory(type) || type === "home" || type === "all") type = "chinese";
   const html = getHtml(st, listUrl(type, page), st.site + "/", 1);
-  const items = chaoliuMergeListing(parseList(st, html));
   const max = lastPage(html, "_list/all");
+  if (type.toLowerCase().indexOf("animation") >= 0 && max > 1 && max <= 30) {
+    const all = parseList(st, html);
+    for (let p = 2; p <= max; p++) {
+      const more = getHtml(st, listUrl(type, p), st.site + "/", 1);
+      for (const item of parseList(st, more)) all.push(item);
+    }
+    const merged = chaoliuMergeListing(all);
+    const size = 24;
+    const start = (page - 1) * size;
+    const items = merged.slice(start, start + size);
+    const totalPage = Math.max(1, Math.ceil(merged.length / size));
+    return {
+      items: items,
+      page: page,
+      hasMore: page < totalPage,
+      totalPage: totalPage,
+    };
+  }
+  const items = chaoliuMergeListing(parseList(st, html));
   return {
     items: items,
     page: page,

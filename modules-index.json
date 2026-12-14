@@ -1,0 +1,285 @@
+{
+  "format": 1,
+  "modules": [
+    {
+      "id": "beabox",
+      "name": "笔盒",
+      "version": "0.0.0.1",
+      "description": "分类视频 · 在线搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/KGhub-module-beabox",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "98be3c417324a7a604f85fb248324ef1783fa9533c2badb2aa5272de19ec7fce",
+        "main.js": "3a69b5acdf9380a15100971a68da5c2fa12c82eb5dd2fed99a4565c32a0c7746"
+      }
+    },
+    {
+      "id": "chaoliu",
+      "name": "潮流AV",
+      "version": "0.0.0.1",
+      "description": "分类视频 · 在线搜索 · 1080P/720P",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/KGhub-module-chaoliu",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "105f5af97e2851de8cba1b85f3889b60fa081f32d9561f1af6f352a3ff7341c4",
+        "main.js": "5170db1d7c33875dd9db0239645111b6c17ed8e3b69ac1b4a150dea1e7e75d79"
+      }
+    },
+    {
+      "id": "dsd",
+      "name": "帝果",
+      "version": "0.0.0.1",
+      "description": "分类视频 · 在线搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/KGhub-module-dsd",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "9da42a81496e42a74ae7d894da5f8fad2fc0d46e0b4f51a28eb85549b1f1df2f",
+        "main.js": "265afa272ac65273ec5d01b815d7905de3566c4329b57e131f854ec8105dbbbc"
+      }
+    },
+    {
+      "id": "duanju-one",
+      "name": "短剧one",
+      "version": "0.0.0.1",
+      "description": "AI 短剧 · 分类浏览 · 在线搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/KGhub-module-duanju-one",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "3f3e8f3b3dd8a584db074a2db41c9719caa0332a7cbb926c92c01b8265b6d52e",
+        "main.js": "2a1c90aae400cffb9d505abf058dbb74b57823286252de73fa9cade1e6089426"
+      }
+    },
+    {
+      "id": "guipian",
+      "name": "鬼片",
+      "version": "0.0.0.1",
+      "description": "鬼片 · 电视剧 · 动漫",
+      "api": 1,
+      "adult": false,
+      "repo": "simple0907/KGhub-module-guipian",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "fb94de98e30a6d8e940c6bd67e0c7c6f2dfdc48e264f1bf8fcaa724a0961959a",
+        "main.js": "63c43a0c808b915ea55952c3d4f6c6d9f2ed27155ae0486c2030edb80ffc1099"
+      }
+    },
+    {
+      "id": "hanime1",
+      "name": "Hanime1",
+      "version": "0.0.0.1",
+      "description": "分类视频 · 在线搜索 · 多清晰度",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/KGhub-module-hanime1",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "8bd0ec5cc2f2f4cb3a6c228c2c826c63f10254aa23fbcd90e35c75660ca544a4",
+        "main.js": "f14bd4bffcfbc24cf259de527e7fb2e0da3aaaa86f75ae3eed0de5575a1a1dc1"
+      }
+    },
+    {
+      "id": "hanxiaoquan",
+      "name": "韩小圈",
+      "version": "0.0.0.1",
+      "description": "韩剧 · 韩国电影 · 综艺动漫",
+      "api": 1,
+      "adult": false,
+      "repo": "simple0907/KGhub-module-hanxiaoquan",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "c8cb1bdc705c6ce7680d4c71b13158d520e083c8fa4b809b6eab81e6d46ea014",
+        "main.js": "fb5237db127315994456dac11bd392867cf3d24beab2cfc17f1d0b6cc2be6f05"
+      }
+    },
+    {
+      "id": "heitao",
+      "name": "黑桃",
+      "version": "0.0.0.1",
+      "description": "分类短剧 · 在线搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/KGhub-module-heitao",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "28239aa2bbdc649365569a7d6a7c2fb7f6100bf56dec64185a31a7901067b560",
+        "main.js": "5f59ad4e21da7d272ee1efd76fd21e18b9f640524006325a35f5d437147b75a1"
+      }
+    },
+    {
+      "id": "hongguo",
+      "name": "红果",
+      "version": "0.0.0.1",
+      "description": "短剧 · 漫剧 · AI 剧 · 听书",
+      "api": 1,
+      "adult": false,
+      "repo": "simple0907/KGhub-module-hongguo",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "c5bbfb90f470111d66a9050f36c3922681c54315db6bd390343b1d7c84ada057",
+        "main.js": "f14867bcd54eb7fcc974e73558c5d7f6d0ce41e90013342a7eb5b3c5bd492e2a"
+      }
+    },
+    {
+      "id": "huangdou",
+      "name": "黄豆",
+      "version": "0.0.0.1",
+      "description": "精选短剧",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/KGhub-module-huangdou",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "a2209a723c80deec2a43dffecba33c3db888226dbb21bee61a648e0a8251f8c5",
+        "main.js": "c1c0aa9d54e1825acfd4411b58e634d58e131a1f0a7266df6d52fce7324aac26"
+      }
+    },
+    {
+      "id": "huangguo-old",
+      "name": "黄果旧版",
+      "version": "0.0.0.1",
+      "description": "旧 API 剧库",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/KGhub-module-huangguo-old",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "7046a1ef269e7cf7fb75deba32e660d261eae9f684750898d0c6be3d22d07857",
+        "main.js": "7cb1e3431c6dcb2371627b761ae1de4da87478f2d6cc0cf86098c77d4a1d94f0"
+      }
+    },
+    {
+      "id": "huangguo-video",
+      "name": "黄果视频",
+      "version": "0.0.0.1",
+      "description": "视频剧集",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/KGhub-module-huangguo-video",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "6257b52d07144e70db1c339b5d029eef9b3858e54ad98a25ab79038342c01803",
+        "main.js": "317cc53266d1493b510e6d37cfd255a88e552224a469e0b96d41a8bfa21dc62e"
+      }
+    },
+    {
+      "id": "huangguoai",
+      "name": "黄果 AI",
+      "version": "0.0.0.1",
+      "description": "AI 短剧",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/KGhub-module-huangguoai",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "46494e97243a7a5658fefdd0000c392d5362cd19ad74af456a499fc7db006d30",
+        "main.js": "7ed6ee4cfe44126eb7fa7a4be7fcb50f0ed62f7e8033db8b239ddcc5674830ac"
+      }
+    },
+    {
+      "id": "huangju",
+      "name": "剧果",
+      "version": "0.0.0.1",
+      "description": "热门 · 最新 · 分类短剧",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/KGhub-module-huangju",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "b4ab211e52cd245b266c82b14230fa127e914be4d24629f7547b0befc4f160a0",
+        "main.js": "33dd8316c42f3e0fb34b189c50a6414e983a4b7b4cbe05bbbc8f24d20d6bff5b"
+      }
+    },
+    {
+      "id": "ikanbot",
+      "name": "爱看机器人",
+      "version": "0.0.0.1",
+      "description": "全网聚合影视源 · 多线路",
+      "api": 1,
+      "adult": false,
+      "repo": "simple0907/KGhub-module-ikanbot",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "da862af4708056495b61b626977d3e3092d9b0cdc4fb1faeddbc650b61686f70",
+        "main.js": "9d886e67b1e36ed0911b9b701292fe578d6de505fe2f0e4ac8bd6d5abc950767"
+      }
+    },
+    {
+      "id": "jinguoduanju",
+      "name": "禁果短剧",
+      "version": "0.0.0.1",
+      "description": "推荐 · 分类短剧 · 在线搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/KGhub-module-jinguoduanju",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "f66d4e4496277750f3165ea5ca70c0e6377eff66cb28c63cf8ce2c40037202c5",
+        "main.js": "fd8076de2f7ea6d0738ef30a2f4005e0786bb248c14285fccc8c5d68f3198371"
+      }
+    },
+    {
+      "id": "missav",
+      "name": "MissAV",
+      "version": "0.0.0.1",
+      "description": "分类视频 · 在线搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/KGhub-module-missav",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "fb83f308ac4a33941a55a672afd8908eecc4aa6c888135dfeecde1d199059841",
+        "main.js": "ab1932a66b1c931f5847d37338e59b68352b458d6990aa22c30a3192780f6e0d"
+      }
+    },
+    {
+      "id": "sorani",
+      "name": "青空",
+      "version": "0.0.0.1",
+      "description": "番剧 · 剧场动画 · 特摄",
+      "api": 1,
+      "adult": false,
+      "repo": "simple0907/KGhub-module-sorani",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "c1d8b3463c4efc47fae5649b29459493a3a0ecff5591316a64611e889ab34ecd",
+        "main.js": "bf3ec8646db2b1d8c3bc9cc1ac774dc530018401a6d60b979b6c92219c79cb50"
+      }
+    },
+    {
+      "id": "taiquan",
+      "name": "泰圈",
+      "version": "0.0.0.1",
+      "description": "泰剧 · 泰影 · 华语 · 短剧",
+      "api": 2,
+      "adult": false,
+      "repo": "simple0907/KGhub-module-taiquan",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "a63b162573fbdf2831978c71f071fbcad0577dc927b2086a646cd96ef0fd988f",
+        "main.js": "2774ae356e9cf8b0b561fe07ad501a3c898c6b9f56b1022574d0d2e18b8d3b13"
+      }
+    },
+    {
+      "id": "yeguo",
+      "name": "野果",
+      "version": "0.0.0.1",
+      "description": "分类短剧 · 在线搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/KGhub-module-yeguo",
+      "tag": "v0.0.0.1",
+      "sha256": {
+        "manifest.json": "270001169344c99ff659eb36349642be73fc2bfced192b0e3c236828c395d747",
+        "main.js": "ce7d1dfc0de881bdf455f703b6fff034832f5b3a2bd60df9151ac82967a50abf"
+      }
+    }
+  ]
+}

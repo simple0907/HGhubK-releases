@@ -1,12 +1,12 @@
 {
-  "version": "1.0.1.1",
+  "version": "1.0.1.2",
   "published_at": "2026-12-14",
-  "notes": "KGhub V1.0.1.1：正式版（独立签名 CN=KGhub）；在线仓库模块改为 HGhubK-releases/modules/<id>/ 下载（修复装插件 404）；版本比较改为逐段（1.0.1.1 > 1.0.0.1）；修复版本显示 V1.0.1.1。",
+  "notes": "KGhub V1.0.1.2：修复检查更新失败（checkUpdate 改并发竞速多源）；修复版本号显示 V1.0.1.1 (versionCode 取模)；",
   "min_version": "",
   "android": {
-    "arm64": "https://github.com/simple0907/HGhubK-releases/releases/download/kghub-v1.0.1.1/kghub-1.0.1+1-arm64-v8a.apk",
+    "arm64": "https://github.com/simple0907/HGhubK-releases/releases/download/kghub-v1.0.1.2/kghub-1.0.1+2-arm64-v8a.apk",
     "arm": "",
     "x86_64": ""
   },
-  "sha256": "c5d6bfea063ce58b2eb3df7ea3d79f08ba22085f59756e1197a840136314c446"
+  "sha256": "b7ac7e246570c769e96a9b12df7ddd1bcf4753609b8f23c6a0de5421621b7625"
 }

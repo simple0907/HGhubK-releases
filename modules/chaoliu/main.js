@@ -343,6 +343,59 @@ function parseList(st, html) {
   return out;
 }
 
+function chaoliuNormTitle(title) {
+  let t = String(title || "");
+  t = t.replace(/\s*[#＃]\s*\d+/g, "");
+  t = t.replace(/第\s*\d+\s*[巻話话剧卷]/g, "");
+  t = t.replace(/(?:上|中|下)[巻卷]/g, "");
+  t = t.replace(/(?:前|中|後|后)編/g, "");
+  t = t.replace(/\s*part\s*\d+/gi, "");
+  return t.replace(/\s+/g, " ").trim();
+}
+
+function chaoliuIsMerged(sourceId) {
+  return String(sourceId).includes("+");
+}
+
+function chaoliuSplitMerged(sourceId) {
+  return String(sourceId).split("+").filter((s) => s.indexOf("_content/") > 0);
+}
+
+function chaoliuSourceNumber(sourceId) {
+  const m = String(sourceId).match(/(\d+)/);
+  return m ? Number(m[1]) : 0;
+}
+
+function chaoliuMergeListing(items) {
+  const groups = new Map();
+  for (const item of items) {
+    const key = chaoliuNormTitle(item.title);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  }
+  const out = [];
+  for (const group of groups.values()) {
+    if (group.length === 1) {
+      out.push(group[0]);
+      continue;
+    }
+    group.sort((a, b) => chaoliuSourceNumber(a.sourceId) - chaoliuSourceNumber(b.sourceId));
+    const ids = group.map((entry) => entry.sourceId);
+    const sourceId = ids.join("+");
+    const first = group[0];
+    const mergedTitle = chaoliuNormTitle(first.title) || first.title;
+    out.push(Object.assign({}, first, {
+      id: host.dramaId(sourceId),
+      sourceId: sourceId,
+      title: mergedTitle,
+      name: mergedTitle,
+      totalEpisode: ids.length,
+      episodeCount: ids.length,
+    }));
+  }
+  return out;
+}
+
 function lastPage(html, prefix) {
   let max = 1;
   const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -550,13 +603,13 @@ function parseSources(st, html) {
 function sourceIdFromTask(task) {
   const prefix = host.source + ":";
   let id = "";
-  if (task && task.dramaId && String(task.dramaId).indexOf(prefix) === 0) {
-    id = String(task.dramaId).slice(prefix.length).trim();
-  }
-  if (!id && task && task.chapter && task.chapter.videoUrl) {
+  if (task && task.chapter && task.chapter.videoUrl) {
     const vu = String(task.chapter.videoUrl);
     const bar = vu.indexOf("|");
     id = bar > 0 ? vu.slice(0, bar) : vu;
+  }
+  if (!id && task && task.dramaId && String(task.dramaId).indexOf(prefix) === 0) {
+    id = String(task.dramaId).slice(prefix.length).trim();
   }
   return String(id || "")
     .replace(/^\/+|\/+$/g, "")
@@ -618,7 +671,7 @@ function catalogPage(page, category) {
   let type = String(category || "chinese").trim();
   if (!validCategory(type) || type === "home" || type === "all") type = "chinese";
   const html = getHtml(st, listUrl(type, page), st.site + "/", 1);
-  const items = parseList(st, html);
+  const items = chaoliuMergeListing(parseList(st, html));
   const max = lastPage(html, "_list/all");
   return {
     items: items,
@@ -636,7 +689,7 @@ function search(page, query) {
   const encoded = encodeURIComponent(q).replace(/%20/g, "+");
   const path = "/zh/fc_search/all/" + encoded + "/" + page + ".html";
   const html = getHtml(st, path, st.site + "/", 1);
-  const items = parseList(st, html);
+  const items = chaoliuMergeListing(parseList(st, html));
   const max = lastPage(html, "fc_search/all/" + encoded);
   return {
     items: items,
@@ -647,6 +700,36 @@ function search(page, query) {
 }
 
 function detail(sourceId) {
+  if (chaoliuIsMerged(sourceId)) {
+    const ids = chaoliuSplitMerged(sourceId).sort((a, b) => chaoliuSourceNumber(a) - chaoliuSourceNumber(b));
+    if (ids.length > 0) {
+      const results = ids.map((id) => detail(id));
+      const chapters = [];
+      results.forEach((r, i) => {
+        const chapter = Object.assign({}, r.chapters[0], {
+          id: host.chapterId(sourceId, String(i + 1)),
+          title: "第" + (i + 1) + "集",
+          name: "第" + (i + 1) + "集",
+          currentEpisode: i + 1,
+          episode: i + 1,
+        });
+        chapters.push(chapter);
+      });
+      const first = results[0].drama;
+      const mergedTitle = chaoliuNormTitle(first.title) || first.title;
+      return {
+        drama: Object.assign({}, first, {
+          id: host.dramaId(sourceId),
+          sourceId: sourceId,
+          title: mergedTitle,
+          name: mergedTitle,
+          totalEpisode: ids.length,
+          episodeCount: ids.length,
+        }),
+        chapters: chapters,
+      };
+    }
+  }
   const st = loadState();
   const path = String(sourceId || "")
     .replace(/^\/+|\/+$/g, "")

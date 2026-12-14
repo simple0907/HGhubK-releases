@@ -74,15 +74,15 @@
     {
       "id": "hanime1",
       "name": "Hanime1",
-      "version": "0.0.0.1",
+      "version": "0.0.0.2",
       "description": "分类视频 · 在线搜索 · 多清晰度",
       "api": 1,
       "adult": true,
       "repo": "simple0907/HGhubK-releases",
-      "tag": "v0.0.0.1",
+      "tag": "v0.0.0.2",
       "sha256": {
-        "manifest.json": "8bd0ec5cc2f2f4cb3a6c228c2c826c63f10254aa23fbcd90e35c75660ca544a4",
-        "main.js": "f14bd4bffcfbc24cf259de527e7fb2e0da3aaaa86f75ae3eed0de5575a1a1dc1"
+        "manifest.json": "31819c42c4304d155e5ea6727d8f10a60262a13416f67a7b5bfadd3d84fcaa6e",
+        "main.js": "93af7277ac3b9c492493234abd1adb1ebd9266dd77e6e8cbb742da5cc04bd239"
       }
     },
     {

@@ -1,12 +1,12 @@
 {
-  "version": "1.0.1.3",
+  "version": "1.0.1.4",
   "published_at": "2026-12-14",
-  "notes": "KGhub V1.0.1.3：新增更新镜像测速/自动选线（git.mxg.pub 镜像清单+测速缓存+checkUpdate 用最快镜像）；在线仓库认证码改为一次性（Cloudflare Worker 校验，8-10位 大小写数字混合 区分大小写，已用提示已被使用）；认证码格式提示。",
+  "notes": "KGhub V1.0.1.4：修复检查更新误报「已是最新」（checkUpdate 收齐所有更新源取版本最大）；所有更新源 URL 加 ?v=<版本> 防旧缓存。",
   "min_version": "",
   "android": {
-    "arm64": "https://github.com/simple0907/HGhubK-releases/releases/download/kghub-v1.0.1.3/kghub-1.0.1+3-arm64-v8a.apk",
+    "arm64": "https://github.com/simple0907/HGhubK-releases/releases/download/kghub-v1.0.1.4/kghub-1.0.1+4-arm64-v8a.apk",
     "arm": "",
     "x86_64": ""
   },
-  "sha256": "93a57f3526e424d40a31d6f6b60b98ed199ee0871a70fe2f9ff752d7ee3e8cc8"
+  "sha256": "55214892b5434c41a06962b2bd123c95d52d87feb65b63aafb2eff44636ecc62"
 }

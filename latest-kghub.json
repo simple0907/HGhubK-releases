@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0.1",
+  "published_at": "2026-12-14",
+  "notes": "KGhub 首个版本：改名 KGhub / 独立包名 com.kghub.app；内置红果，在线仓库支持认证码；每模块「不保存观看记录」开关；更新弹窗新样式；播放器手势单击显隐、双击暂停；修复首启设备注册耗时。",
+  "min_version": "",
+  "android": {
+    "arm64": "https://github.com/simple0907/HGhubK-releases/releases/download/kghub-v1.0.0.1/kghub-1.0.0+1-arm64-v8a.apk",
+    "arm": "",
+    "x86_64": ""
+  },
+  "sha256": "9b2dc630293bb5bfa9040647b9b4f79c78ac97980ef3c83762735c33c41c6bff"
+}

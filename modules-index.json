@@ -18,15 +18,15 @@
     {
       "id": "chaoliu",
       "name": "潮流AV",
-      "version": "0.0.0.1",
+      "version": "0.0.0.2",
       "description": "分类视频 · 在线搜索 · 1080P/720P",
       "api": 1,
       "adult": true,
       "repo": "simple0907/HGhubK-releases",
-      "tag": "v0.0.0.1",
+      "tag": "v0.0.0.2",
       "sha256": {
-        "manifest.json": "105f5af97e2851de8cba1b85f3889b60fa081f32d9561f1af6f352a3ff7341c4",
-        "main.js": "5170db1d7c33875dd9db0239645111b6c17ed8e3b69ac1b4a150dea1e7e75d79"
+        "manifest.json": "31c0fab98d0977454d3a1859164b304fbf3a264d658acb8911d0c13540805e7f",
+        "main.js": "9cef87c7b4c5389afe6ba03f910acd694670cccd324646166fd6005cc2b519d0"
       }
     },
     {

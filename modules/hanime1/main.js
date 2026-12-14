@@ -150,6 +150,51 @@ function drama(id, title, cover, intro) {
   };
 }
 
+function mergeIds(ids) {
+  return ids.slice().sort((a, b) => Number(a) - Number(b)).join("+");
+}
+
+function splitMerged(sourceId) {
+  return String(sourceId).split("+").filter((part) => numericId(part));
+}
+
+function isMerged(sourceId) {
+  return String(sourceId).includes("+");
+}
+
+function brandOf(description) {
+  const text = String(description || "").replace(/\s+/g, " ");
+  const match = /(?:Brand|ブランド)\s*[:：]\s*(.+?)(?:\s*(?:Release|販売日|File size|ファイル容量|Support)\b|$)/.exec(text);
+  return match ? clean(match[1]).replace(/\/\s*$/, "").trim() : "";
+}
+
+function mergeListing(items) {
+  const groups = new Map();
+  for (const item of items) {
+    const key = item.title;
+    if (!groups.has(key)) {
+      groups.set(key, []);
+    }
+    groups.get(key).push(item);
+  }
+  const merged = [];
+  for (const group of groups.values()) {
+    if (group.length === 1) {
+      merged.push(group[0]);
+      continue;
+    }
+    const ids = group.map((entry) => entry.sourceId);
+    const sourceId = mergeIds(ids);
+    const first = group[0];
+    const combined = drama(sourceId, first.title, first.cover, "");
+    combined.episodes = ids.length;
+    combined.episodeCount = ids.length;
+    combined.totalEpisode = ids.length;
+    merged.push(combined);
+  }
+  return merged;
+}
+
 function coverUrl(raw) {
   const parsed = httpUrl(raw);
   return parsed ? parsed.href : "";
@@ -204,7 +249,7 @@ function listing(page, params) {
   if (items.length === 0 && (hasMore || select(scope, (node) => node.tag === "a" && videoId(attr(node, "href")) !== "").length > 0)) {
     throw new Error("Hanime1 列表中存在视频或下一页，但未解析到有效卡片");
   }
-  return { items, hasMore };
+  return { items: mergeListing(items), hasMore };
 }
 
 function catalogPage(page, category) {
@@ -247,6 +292,29 @@ function detailPage(id) {
 }
 
 function detail(sourceId) {
+  if (isMerged(sourceId)) {
+    const ids = splitMerged(sourceId).sort((a, b) => Number(a) - Number(b));
+    if (ids.length > 0) {
+      const pages = ids.map((id) => ({ id, page: detailPage(id) }));
+      const brand = brandOf(pages[0].page.metadata["og:description"] || clean(pages[0].page.metadata["og:description"]));
+      let kept = brand === "" ? pages : pages.filter((entry) => brandOf(entry.page.metadata["og:description"]) === brand);
+      if (kept.length === 0) kept = pages;
+      const first = kept[0].page;
+      const cover = coverUrl(first.metadata["og:image"]) || coverUrl(attr(first.player, "poster"));
+      const chapters = kept.map((entry, index) => ({
+        id: host.chapterId(sourceId, String(index + 1)),
+        source: host.source,
+        title: "第" + (index + 1) + "集",
+        currentEpisode: index + 1,
+        videoUrl: watchUrl(entry.id),
+        referer: siteBaseUrl + "/",
+      }));
+      return {
+        drama: drama(sourceId, first.title, cover, clean(first.metadata["og:description"])),
+        chapters,
+      };
+    }
+  }
   const page = detailPage(sourceId);
   const cover = coverUrl(page.metadata["og:image"]) || coverUrl(attr(page.player, "poster"));
   return {
@@ -260,10 +328,12 @@ function detail(sourceId) {
 
 function resolveMedia(task) {
   const prefix = host.source + ":";
-  const id = typeof task.dramaId === "string" && task.dramaId.startsWith(prefix) ? task.dramaId.slice(prefix.length) : "";
-  if (!numericId(id) || !task.chapter || videoId(task.chapter.videoUrl) !== id) {
+  const dramaSourceId = typeof task.dramaId === "string" && task.dramaId.startsWith(prefix) ? task.dramaId.slice(prefix.length) : "";
+  const chapterId = task.chapter ? videoId(task.chapter.videoUrl) : "";
+  if (!numericId(chapterId) || (dramaSourceId !== "" && !isMerged(dramaSourceId) && chapterId !== dramaSourceId)) {
     throw new Error("Hanime1 播放任务与视频 ID 不一致，请重新获取详情");
   }
+  const id = chapterId;
   const page = detailPage(id);
   const seconds = Number(page.metadata["og:video:duration"]);
   const durationMs = Number.isFinite(seconds) && seconds > 0 && seconds <= 86400 ? Math.round(seconds * 1000) : 0;

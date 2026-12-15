@@ -1,12 +1,12 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "published_at": "2026-12-15",
-  "notes": "KGhub V1.0.5：3 段版本号体系首发（V1.0.5 起，小更新+0.0.1 大迭代+0.1）；更新源换国内可达 6 源；认证码设备绑定/失效（pages.dev）；镜像测速点击测速。",
+  "notes": "KGhub V1.0.6：修检查更新（失败不盖成功）+ 认证码有效期/签名。",
   "min_version": "",
   "android": {
-    "arm64": "https://github.com/simple0907/HGhubK-releases/releases/download/kghub-v1.0.5/kghub-1.0.5+1-arm64-v8a.apk",
+    "arm64": "https://github.com/simple0907/HGhubK-releases/releases/download/kghub-v1.0.6/kghub-1.0.6+1-arm64-v8a.apk",
     "arm": "",
     "x86_64": ""
   },
-  "sha256": "a5f985c54a40c50fee5800d5847fc078004a617a74e84c5b3a4613a0539a896d"
+  "sha256": "1857d4cf48cbf1a634622b93ac139118f45df38ae967e22f14be15d2c2574eee"
 }

@@ -1,55 +1,52 @@
 {
   "id": "huangguoai",
-  "name": "黄果 AI",
-  "version": "0.0.0.1",
-  "description": "AI 短剧",
+  "name": "HGhubK",
+  "version": "0.0.0.2",
+  "description": "黄果短剧 · HGhubK 多源自动选线",
   "runtime": "js",
-  "api": 1,
+  "api": 2,
   "adult": true,
   "hosts": [
-    "huangguoai.com",
-    "*.lbvrhyir.cc",
-    "*.xxbgwypx.cc",
-    "*.ediayikma.cc",
-    "*.agdkczeyx.cc",
-    "*.tjyyjk.cn",
-    "*.hfdqcn.cn"
+    "huang-guo.pages.dev",
+    "huangguoai.pages.dev",
+    "*.gcnvuvpqf.cc",
+    "*.ebjztzjm.cc"
   ],
+  "dynamicHosts": {
+    "max": 8,
+    "mode": "script"
+  },
   "capabilities": [
     "search",
     "rankings"
   ],
   "group": "huangguo",
   "groupName": "黄果",
-  "entryName": "AI",
+  "entryName": "HGhubK",
   "aliases": [
     "huangguo",
     "huangguoai.com"
   ],
   "hostSuffixes": [
-    ".lbvrhyir.cc",
-    ".xxbgwypx.cc",
-    ".ediayikma.cc",
-    ".agdkczeyx.cc",
-    ".tjyyjk.cn",
-    ".hfdqcn.cn"
+    ".gcnvuvpqf.cc",
+    ".ebjztzjm.cc"
   ],
-  "baseUrl": "https://huangguoai.com",
+  "baseUrl": "https://huang-guo.pages.dev",
   "rankings": [
     {
       "id": "huangguo-hot",
-      "name": "热播榜",
-      "description": "黄果站点热播 TOP 20；每日更新。"
+      "description": "黄果短剧热播榜 TOP 20；每日更新。",
+      "name": "热播榜"
     },
     {
       "id": "huangguo-recommend",
-      "name": "推荐榜",
-      "description": "黄果站点推荐 TOP 20。"
+      "description": "黄果短剧推荐榜 TOP 20。",
+      "name": "推荐榜"
     },
     {
       "id": "huangguo-potential",
-      "name": "潜力榜",
-      "description": "黄果站点潜力 TOP 20。"
+      "description": "黄果短剧潜力榜 TOP 20。",
+      "name": "潜力榜"
     }
   ]
 }

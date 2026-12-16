@@ -171,16 +171,16 @@
     },
     {
       "id": "huangguoai",
-      "name": "黄果 AI",
-      "version": "0.0.0.1",
-      "description": "AI 短剧",
-      "api": 1,
+      "name": "HGhubK",
+      "version": "0.0.0.2",
+      "description": "黄果短剧 · HGhubK 多源自动选线",
+      "api": 2,
       "adult": true,
       "repo": "simple0907/HGhubK-releases",
-      "tag": "v0.0.0.1",
+      "tag": "v0.0.0.4",
       "sha256": {
-        "manifest.json": "46494e97243a7a5658fefdd0000c392d5362cd19ad74af456a499fc7db006d30",
-        "main.js": "7ed6ee4cfe44126eb7fa7a4be7fcb50f0ed62f7e8033db8b239ddcc5674830ac"
+        "manifest.json": "1F0AE096096BC50C765F7E5966AC2B8E50A07E6B4CDD9CEB19A48200BA895BFC",
+        "main.js": "A5E511E7E90C5251D1D0C37DD222D5ED859624841FAFF009132A76124E4DC4A3"
       }
     },
     {

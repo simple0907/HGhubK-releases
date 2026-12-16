@@ -1,11 +1,16 @@
-const siteBaseUrl = "https://huangguoai.com";
 const userAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1";
 const channel = "huangguoai.com";
 const searchPageSize = 20;
-const baseMirrors = ["https://huangguoai.com", "https://thu.lbvrhyir.cc", "https://pku.xxbgwypx.cc", "https://ttvoij.ediayikma.cc", "https://thu.ediayikma.cc", "https://pku.ediayikma.cc", "https://fdu.ediayikma.cc", "https://thu.agdkczeyx.cc"];
-const mirrorDomains = ["lbvrhyir.cc", "xxbgwypx.cc", "ediayikma.cc", "agdkczeyx.cc"];
 const categoryCacheKey = "categories";
 const categoryCacheTtlMs = 10 * 60 * 1000;
+const lineCacheKey = "huangguoai:line";
+const lineCacheTtlMs = 30 * 60 * 1000;
+const candidateCacheKey = "huangguoai:candidates";
+const candidateCacheTtlMs = 30 * 60 * 1000;
+const publishPages = ["https://huang-guo.pages.dev/", "https://huangguoai.pages.dev/"];
+const lineBatchSize = 8;
+const lineMaxBatches = 4;
+const lineProbeTimeoutMs = 5000;
 const rankingBoards = {
   "huangguo-hot": { name: "热播榜", path: "hot" },
   "huangguo-recommend": { name: "推荐榜", path: "recommend" },
@@ -15,6 +20,373 @@ const rankingBoards = {
 const sourceIdPattern = /^[a-zA-Z0-9_-]{1,100}$/;
 const titleFragmentPattern = /(?:\b(?:class|type|title|aria-label)\s*=|(?:data|ata)-search-input|hg-search(?:__|-))/i;
 const episodeNumberPattern = /(?:第\s*0*(\d+)\s*(?:集|话|期)|(?:更新至|共|全)\s*0*(\d+)\s*(?:集|话|期)|(?:episode|ep)\s*#?\s*0*(\d+))/i;
+
+
+const hostLabelPattern = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i;
+
+function validHostName(value) {
+  if (typeof value !== "string") {
+    return false;
+  }
+  const name = value.trim().toLowerCase();
+  if (name === "" || name.length > 253 || name.indexOf(".") < 0 || /^\d+(?:\.\d+)*$/.test(name)) {
+    return false;
+  }
+  const labels = name.split(".");
+  if (labels.length < 2) {
+    return false;
+  }
+  for (const label of labels) {
+    if (label.length === 0 || label.length > 63 || !hostLabelPattern.test(label)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function arrayLiteralText(source, name) {
+  const pattern = new RegExp("(?:var|let|const)\\s+" + name + "\\s*=\\s*\\[", "i");
+  const match = pattern.exec(source);
+  if (!match) {
+    return null;
+  }
+  let index = match.index + match[0].length;
+  const start = index;
+  let depth = 1;
+  while (index < source.length && depth > 0) {
+    const character = source[index];
+    if (character === "'" || character === '"' || character === "`") {
+      index++;
+      while (index < source.length && source[index] !== character) {
+        if (source[index] === "\\") {
+          index++;
+        }
+        index++;
+      }
+    } else if (character === "/" && source[index + 1] === "/") {
+      while (index < source.length && source[index] !== "\n") {
+        index++;
+      }
+    } else if (character === "/" && source[index + 1] === "*") {
+      index += 2;
+      while (index + 1 < source.length && !(source[index] === "*" && source[index + 1] === "/")) {
+        index++;
+      }
+      index++;
+    } else if (character === "[") {
+      depth++;
+    } else if (character === "]") {
+      depth--;
+      if (depth === 0) {
+        break;
+      }
+    }
+    index++;
+  }
+  return depth === 0 ? source.slice(start, index) : null;
+}
+
+function stripArrayComments(text) {
+  let result = "";
+  let index = 0;
+  let quote = "";
+  while (index < text.length) {
+    const character = text[index];
+    if (quote !== "") {
+      result += character;
+      if (character === "\\" && index + 1 < text.length) {
+        index++;
+        result += text[index];
+      } else if (character === quote) {
+        quote = "";
+      }
+      index++;
+      continue;
+    }
+    if (character === "'" || character === '"' || character === "`") {
+      quote = character;
+      result += character;
+      index++;
+      continue;
+    }
+    if (character === "/" && text[index + 1] === "/") {
+      while (index < text.length && text[index] !== "\n") {
+        index++;
+      }
+      continue;
+    }
+    if (character === "/" && text[index + 1] === "*") {
+      index += 2;
+      while (index + 1 < text.length && !(text[index] === "*" && text[index + 1] === "/")) {
+        index++;
+      }
+      index += 2;
+      continue;
+    }
+    result += character;
+    index++;
+  }
+  return result;
+}
+
+function quotedArrayValues(text) {
+  const values = [];
+  let index = 0;
+  while (index < text.length) {
+    const quote = text[index];
+    if (quote !== "'" && quote !== '"' && quote !== "`") {
+      index++;
+      continue;
+    }
+    index++;
+    let value = "";
+    while (index < text.length && text[index] !== quote) {
+      if (text[index] === "\\" && index + 1 < text.length) {
+        index++;
+        value += text[index];
+      } else {
+        value += text[index];
+      }
+      index++;
+    }
+    if (index < text.length) {
+      values.push(value);
+      index++;
+    }
+  }
+  return values;
+}
+
+function sourceDomainOf(value) {
+  let text = String(value).trim().toLowerCase();
+  text = text.replace(/^https?:\/\//, "");
+  text = text.replace(/\/.*$/, "");
+  return validHostName(text) ? text : "";
+}
+
+function hostsFromPublishScript(scriptText) {
+  const subdomainsText = arrayLiteralText(scriptText, "subdomains");
+  const urlsText = arrayLiteralText(scriptText, "urls");
+  if (subdomainsText === null || urlsText === null) {
+    return [];
+  }
+  const subdomains = quotedArrayValues(stripArrayComments(subdomainsText))
+    .map((value) => value.trim().toLowerCase())
+    .filter((value) => value.length > 0 && value.length <= 63 && hostLabelPattern.test(value));
+  const domains = quotedArrayValues(stripArrayComments(urlsText)).map(sourceDomainOf).filter((value) => value !== "");
+  const hosts = [];
+  const seen = new Set();
+  for (const subdomain of subdomains) {
+    for (const domain of domains) {
+      const host = subdomain + "." + domain;
+      if (validHostName(host) && !seen.has(host)) {
+        seen.add(host);
+        hosts.push(host);
+      }
+    }
+  }
+  return hosts;
+}
+
+function scriptSourcesFromHtml(html) {
+  const sources = [];
+  const scriptPattern = /<script\b[^>]*>/gi;
+  let match;
+  while ((match = scriptPattern.exec(html)) !== null) {
+    const srcPattern = /\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/i;
+    const attribute = srcPattern.exec(match[0]);
+    if (attribute !== null) {
+      const value = attribute[1] !== undefined ? attribute[1] : attribute[2] !== undefined ? attribute[2] : attribute[3];
+      if (value !== undefined && value !== "") {
+        sources.push(value);
+      }
+    }
+  }
+  return sources;
+}
+
+function candidatesFromPublishPage(pageUrl) {
+  let page;
+  try {
+    page = host.fetch({
+      url: pageUrl,
+      method: "GET",
+      headers: { "User-Agent": userAgent, Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" },
+      timeoutMs: 15000,
+      limit: 1 << 20,
+      followRedirects: true,
+      anyStatus: true,
+    });
+  } catch (error) {
+    return [];
+  }
+  if (!page || page.status < 200 || page.status >= 300 || typeof page.body !== "string" || page.body === "") {
+    return [];
+  }
+  const pageAddress = parseAddress(pageUrl);
+  const pageHost = pageAddress ? pageAddress.hostname : "";
+  for (const source of scriptSourcesFromHtml(page.body)) {
+    let scriptUrl;
+    try {
+      scriptUrl = host.resolveUrl(pageUrl, source);
+    } catch (error) {
+      continue;
+    }
+    const scriptAddress = parseAddress(scriptUrl);
+    if (scriptAddress === null || scriptAddress.hostname !== pageHost) {
+      continue;
+    }
+    let script;
+    try {
+      script = host.fetch({
+        url: scriptUrl,
+        method: "GET",
+        headers: { "User-Agent": userAgent, Accept: "text/javascript,application/javascript,*/*;q=0.8" },
+        timeoutMs: 15000,
+        limit: 1 << 20,
+        followRedirects: true,
+        anyStatus: true,
+      });
+    } catch (error) {
+      continue;
+    }
+    if (!script || script.status < 200 || script.status >= 300 || typeof script.body !== "string") {
+      continue;
+    }
+    const hosts = hostsFromPublishScript(script.body);
+    if (hosts.length > 0) {
+      return hosts;
+    }
+  }
+  return [];
+}
+
+function readCachedCandidates() {
+  const raw = host.cacheGet(candidateCacheKey);
+  if (typeof raw !== "string" || raw === "") {
+    return null;
+  }
+  try {
+    const entry = JSON.parse(raw);
+    if (!isRecord(entry) || !Array.isArray(entry.hosts)) {
+      return null;
+    }
+    const stamp = typeof entry.ts === "number" ? entry.ts : 0;
+    if (Date.now() - stamp >= candidateCacheTtlMs) {
+      return null;
+    }
+    const hosts = entry.hosts.filter((value) => validHostName(value));
+    return hosts.length > 0 ? hosts : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function loadPublishCandidates() {
+  for (const pageUrl of publishPages) {
+    const hosts = candidatesFromPublishPage(pageUrl);
+    if (hosts.length > 0) {
+      host.cacheSet(candidateCacheKey, JSON.stringify({ hosts, ts: Date.now() }), candidateCacheTtlMs);
+      return hosts;
+    }
+  }
+  const cached = readCachedCandidates();
+  if (cached !== null) {
+    return cached;
+  }
+  throw new Error("黄果发布页不可用：未获取到候选线路");
+}
+
+function probeLine(hostName) {
+  const base = "https://" + hostName;
+  const started = Date.now();
+  let response;
+  try {
+    response = host.fetch({
+      url: base + "/api/videos?page=1&size=1",
+      method: "GET",
+      headers: { "User-Agent": userAgent, Accept: "application/json, text/plain, */*", "X-HG-Public-JSON": "1", Referer: base + "/" },
+      timeoutMs: lineProbeTimeoutMs,
+      limit: 1 << 20,
+      followRedirects: true,
+      anyStatus: true,
+    });
+  } catch (error) {
+    return null;
+  }
+  const ms = Date.now() - started;
+  if (!response || response.status !== 200) {
+    return null;
+  }
+  let payload;
+  try {
+    payload = JSON.parse(response.body);
+  } catch (error) {
+    return null;
+  }
+  if (!isRecord(payload) || payload.status !== 1) {
+    return null;
+  }
+  const data = payload.data;
+  if (!isRecord(data) || !Array.isArray(data.items) || data.items.length === 0) {
+    return null;
+  }
+  return { host: hostName, ms };
+}
+
+function selectFastestLine() {
+  const candidates = loadPublishCandidates();
+  host.log("huangguoai candidates " + candidates.length);
+  let winner = null;
+  for (let batchIndex = 0; batchIndex < lineMaxBatches; batchIndex++) {
+    const start = batchIndex * lineBatchSize;
+    if (start >= candidates.length) {
+      break;
+    }
+    const batch = candidates.slice(start, start + lineBatchSize);
+    try {
+      host.setDynamicHosts(batch);
+    } catch (error) {
+      continue;
+    }
+    for (const hostName of batch) {
+      const result = probeLine(hostName);
+      if (result !== null && (winner === null || result.ms < winner.ms)) {
+        winner = result;
+      }
+    }
+    if (winner !== null) {
+      break;
+    }
+  }
+  if (winner === null) {
+    throw new Error("黄果线路检测失败：无可用线路");
+  }
+  const base = "https://" + winner.host;
+  host.cacheSet(lineCacheKey, JSON.stringify({ base, ts: Date.now(), ms: winner.ms }), lineCacheTtlMs);
+  host.log("huangguoai line " + base + " " + winner.ms + "ms");
+  return base;
+}
+
+function ensureLineBase() {
+  const raw = host.cacheGet(lineCacheKey);
+  if (typeof raw === "string" && raw !== "") {
+    try {
+      const entry = JSON.parse(raw);
+      if (isRecord(entry) && typeof entry.base === "string" && entry.base.indexOf("https://") === 0) {
+        const stamp = typeof entry.ts === "number" ? entry.ts : 0;
+        if (Date.now() - stamp < lineCacheTtlMs) {
+          return entry.base;
+        }
+      }
+    } catch (error) {}
+  }
+  return selectFastestLine();
+}
+
+function dropLine() {
+  host.cacheSet(lineCacheKey, null, 0);
+}
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -423,54 +795,6 @@ function parseCards(value, pageUrl, category) {
   return items;
 }
 
-function rehost(raw, mirror) {
-  const address = parseAddress(raw);
-  const target = parseAddress(mirror);
-  if (!address || !target || target.host === "") {
-    return "";
-  }
-  return target.scheme + "://" + target.host + raw.slice((address.scheme + "://" + address.host).length);
-}
-
-function generatedMirrors(seed, count) {
-  const found = [];
-  const seen = new Set();
-  for (let index = 0; found.length < count && index < count * 4; index++) {
-    const hex = host.hexEncode(host.sha256(host.utf8Encode(seed + ":" + index)));
-    let sub = hex.slice(0, 6).replace(/^[0-9]+/, "");
-    if (sub.length < 4) {
-      sub = hex.slice(6, 12);
-    }
-    if (sub.length > 6) {
-      sub = sub.slice(0, 6);
-    }
-    if (sub.length < 3 || seen.has(sub)) {
-      continue;
-    }
-    seen.add(sub);
-    found.push("https://" + sub + "." + mirrorDomains[found.length % mirrorDomains.length]);
-  }
-  return found;
-}
-
-function urlCandidates(raw) {
-  const address = parseAddress(raw);
-  if (!address || address.hostname !== "huangguoai.com") {
-    return [raw];
-  }
-  const found = [];
-  const add = (candidate) => {
-    if (candidate !== "" && !found.includes(candidate)) {
-      found.push(candidate);
-    }
-  };
-  baseMirrors.forEach((mirror) => add(rehost(raw, mirror)));
-  for (const generated of generatedMirrors(raw, 8)) {
-    add(rehost(raw, generated));
-  }
-  return found.length === 0 ? [raw] : found;
-}
-
 function apiReply(text) {
   let reply;
   try {
@@ -490,36 +814,36 @@ function apiReply(text) {
   return reply.data === undefined ? null : reply.data;
 }
 
-function publicCall(method, path, body) {
-  const address = siteBaseUrl + path;
+function apiRequest(base, method, path, body) {
   const headers = {
     "User-Agent": userAgent,
     Accept: "application/json, text/plain, */*",
     "X-HG-Public-JSON": "1",
-    Referer: siteBaseUrl + "/",
+    Referer: base + "/",
   };
   if (body !== undefined) {
     headers["Content-Type"] = "application/json";
   }
-  let lastError = null;
-  for (const candidate of urlCandidates(address)) {
-    const request = { method, url: candidate, headers, limit: 8 << 20, timeoutMs: 15000, followRedirects: true, anyStatus: true };
-    if (body !== undefined) {
-      request.body = goJson(body);
-    }
-    let response;
-    try {
-      response = host.fetch(request);
-    } catch (error) {
-      lastError = error;
-      continue;
-    }
-    if (response.status >= 200 && response.status < 300) {
-      return apiReply(response.body);
-    }
-    lastError = new Error("黄果接口请求失败：HTTP " + response.status);
+  const request = { url: base + path, method, headers, limit: 8 << 20, timeoutMs: 15000, followRedirects: true, anyStatus: true };
+  if (body !== undefined) {
+    request.body = goJson(body);
   }
-  throw lastError || new Error("黄果接口请求失败");
+  const response = host.fetch(request);
+  if (!(response.status >= 200 && response.status < 300)) {
+    throw new Error("黄果接口请求失败：HTTP " + response.status);
+  }
+  return apiReply(response.body);
+}
+
+function publicCall(method, path, body) {
+  const base = ensureLineBase();
+  try {
+    return apiRequest(base, method, path, body);
+  } catch (error) {
+    dropLine();
+    const retryBase = ensureLineBase();
+    return apiRequest(retryBase, method, path, body);
+  }
 }
 
 function api(path) {
@@ -585,7 +909,7 @@ function dataShapeError(message) {
 
 function chapterOf(sourceId, episode, title) {
   let key = "auto-1";
-  let pageUrl = siteBaseUrl + "/video/" + sourceId + "/";
+  let pageUrl = ensureLineBase() + "/video/" + sourceId + "/";
   if (episode > 1) {
     key = "ep-" + episode;
     pageUrl += key + "/";
@@ -630,7 +954,7 @@ function playUrl(sourceId, episode) {
     throw dataShapeError("播放地址字段类型不符");
   }
   const found = isRecord(streams) ? firstNonEmpty(streams.main || "", streams.hevc || "") : "";
-  return normalizeMediaUrl(siteBaseUrl + "/", found);
+  return normalizeMediaUrl(ensureLineBase() + "/", found);
 }
 
 function rankingMetric(row) {
@@ -701,7 +1025,7 @@ module.exports = {
         throw dataShapeError("分页字段类型不符");
       }
       const pages = isRecord(pagination) ? pagination.pages || 0 : 0;
-      const items = parseCards(result === null ? null : result.items, siteBaseUrl + "/", "");
+      const items = parseCards(result === null ? null : result.items, ensureLineBase() + "/", "");
       return { items, hasMore: pages > 0 ? page < pages : items.length >= 24 };
     }
     const entry = categoryList(false).find((item) => item.id === category);
@@ -711,7 +1035,7 @@ module.exports = {
     let items = [];
     try {
       const body = api("/api/videos/category/" + encodeURIComponent(entry.id) + "?sort=hot&page=" + page + "&size=24");
-      items = parseCards(body, siteBaseUrl + "/", entry.name);
+      items = parseCards(body, ensureLineBase() + "/", entry.name);
     } catch (error) {
       return { items: [], hasMore: false, warning: entry.name + ": " + error.message };
     }
@@ -732,7 +1056,7 @@ module.exports = {
       throw dataShapeError("分页字段类型不符");
     }
     const pages = isRecord(pagination) ? pagination.pages || 0 : 0;
-    const items = parseCards(result === null ? null : result.items, siteBaseUrl + "/", "");
+    const items = parseCards(result === null ? null : result.items, ensureLineBase() + "/", "");
     return { items, hasMore: page < pages };
   },
 
@@ -748,7 +1072,7 @@ module.exports = {
     if (detail !== null && !isRecord(detail)) {
       throw dataShapeError("详情类型不符");
     }
-    const drama = detail === null ? null : dramaFromMap(detail, siteBaseUrl + "/", "");
+    const drama = detail === null ? null : dramaFromMap(detail, ensureLineBase() + "/", "");
     if (drama === null || drama.sourceId !== sourceId) {
       throw new Error("黄果详情与请求剧集不符");
     }
@@ -777,7 +1101,7 @@ module.exports = {
       throw new Error("黄果剧集信息无效");
     }
     const address = playUrl(sourceId, chapterEpisode(task.chapter, task.index));
-    return host.finishMedia({ url: address, referer: firstNonEmpty(task.chapter.referer || "", siteBaseUrl + "/") });
+    return host.finishMedia({ url: address, referer: firstNonEmpty(task.chapter.referer || "", ensureLineBase() + "/") });
   },
 
   rankingPage(boardId, page) {
@@ -797,7 +1121,7 @@ module.exports = {
       throw dataShapeError("榜单类型不符");
     }
     try {
-      return parseRanking(rows, siteBaseUrl + "/");
+      return parseRanking(rows, ensureLineBase() + "/");
     } catch (error) {
       throw new Error(board.name + ": " + error.message);
     }

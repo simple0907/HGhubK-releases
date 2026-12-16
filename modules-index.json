@@ -156,20 +156,6 @@
       }
     },
     {
-      "id": "huangguo-video",
-      "name": "黄果视频",
-      "version": "0.0.0.1",
-      "description": "视频剧集",
-      "api": 1,
-      "adult": true,
-      "repo": "simple0907/HGhubK-releases",
-      "tag": "v0.0.0.1",
-      "sha256": {
-        "manifest.json": "6257b52d07144e70db1c339b5d029eef9b3858e54ad98a25ab79038342c01803",
-        "main.js": "317cc53266d1493b510e6d37cfd255a88e552224a469e0b96d41a8bfa21dc62e"
-      }
-    },
-    {
       "id": "huangguoai",
       "name": "HGhubK",
       "version": "0.0.0.2",
@@ -265,20 +251,6 @@
       "sha256": {
         "manifest.json": "a63b162573fbdf2831978c71f071fbcad0577dc927b2086a646cd96ef0fd988f",
         "main.js": "2774ae356e9cf8b0b561fe07ad501a3c898c6b9f56b1022574d0d2e18b8d3b13"
-      }
-    },
-    {
-      "id": "yeguo",
-      "name": "野果",
-      "version": "0.0.0.1",
-      "description": "分类短剧 · 在线搜索",
-      "api": 1,
-      "adult": true,
-      "repo": "simple0907/HGhubK-releases",
-      "tag": "v0.0.0.1",
-      "sha256": {
-        "manifest.json": "270001169344c99ff659eb36349642be73fc2bfced192b0e3c236828c395d747",
-        "main.js": "ce7d1dfc0de881bdf455f703b6fff034832f5b3a2bd60df9151ac82967a50abf"
       }
     }
   ]

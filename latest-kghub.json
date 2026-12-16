@@ -1,12 +1,12 @@
 {
-  "version": "1.0.6",
-  "published_at": "2026-12-15",
-  "notes": "KGhub V1.0.6：修检查更新（失败不盖成功）+ 认证码有效期/签名。",
+  "version": "1.0.8",
+  "published_at": "2026-12-17",
+  "notes": "KGhub V1.0.8：热更新（App内下载APK→多源重试+sha256→进度窗「后台更新」→通知栏进度→自动安装）；已安装页「检查站源更新」刷新按钮。",
   "min_version": "",
   "android": {
-    "arm64": "https://github.com/simple0907/HGhubK-releases/releases/download/kghub-v1.0.6/kghub-1.0.6+1-arm64-v8a.apk",
+    "arm64": "https://github.com/simple0907/HGhubK-releases/releases/download/kghub-v1.0.8/kghub-1.0.8+1-arm64-v8a.apk",
     "arm": "",
     "x86_64": ""
   },
-  "sha256": "1857d4cf48cbf1a634622b93ac139118f45df38ae967e22f14be15d2c2574eee"
+  "sha256": "19baf819d3e114dd7f9949b396ffc9c3a120f94621709733d8c818f59deddf24"
 }

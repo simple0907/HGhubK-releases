@@ -723,7 +723,12 @@ function fetchDetailRow(sourceId) {
   return boxCall("/vod/detail/" + encodeURIComponent(sourceId), null, null);
 }
 
+function coverDecrypt(address) {
+  return { type: "text-xor", key: "12", limit: 4096 };
+}
+
 module.exports = {
+  coverDecrypt,
   validCategory,
 
   categories() {

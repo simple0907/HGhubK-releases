@@ -1001,7 +1001,13 @@ function parseRanking(rows, pageUrl) {
   return { items, totalPages: 1 };
 }
 
+function coverDecrypt(address) {
+  return { type: "aes-cbc", key: "66356439363564663735333336323730", iv: "39376236303339346162633266626531", padding: "none" };
+}
+
 module.exports = {
+  coverDecrypt,
+
   validCategory(category) {
     const cached = cachedCategories();
     if (cached !== null) {

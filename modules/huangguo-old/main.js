@@ -779,4 +779,8 @@ function coverAddress(drama, sourceID) {
   throw new Error("详情暂未返回海报地址");
 }
 
-module.exports = { validCategory, categories, catalogPage, detail, resolveMedia, coverAddress };
+function coverDecrypt(address) {
+  return { type: "xor", key: "32303139797361707037353237323031397973617070373532373230313979736170703735323732303139797361707037353237323031397973617070373532373230313979736170703735323732303139797361707037353237323031397973617070", limit: 100 };
+}
+
+module.exports = { validCategory, categories, catalogPage, detail, resolveMedia, coverAddress, coverDecrypt };

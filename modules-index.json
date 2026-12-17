@@ -58,20 +58,6 @@
       }
     },
     {
-      "id": "guipian",
-      "name": "鬼片",
-      "version": "0.0.0.1",
-      "description": "鬼片 · 电视剧 · 动漫",
-      "api": 1,
-      "adult": false,
-      "repo": "simple0907/HGhubK-releases",
-      "tag": "v0.0.0.1",
-      "sha256": {
-        "manifest.json": "fb94de98e30a6d8e940c6bd67e0c7c6f2dfdc48e264f1bf8fcaa724a0961959a",
-        "main.js": "63c43a0c808b915ea55952c3d4f6c6d9f2ed27155ae0486c2030edb80ffc1099"
-      }
-    },
-    {
       "id": "hanime1",
       "name": "Hanime1",
       "version": "0.0.0.2",

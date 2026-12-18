@@ -238,20 +238,6 @@
         "manifest.json": "a63b162573fbdf2831978c71f071fbcad0577dc927b2086a646cd96ef0fd988f",
         "main.js": "2774ae356e9cf8b0b561fe07ad501a3c898c6b9f56b1022574d0d2e18b8d3b13"
       }
-    },
-    {
-      "id": "uaa",
-      "name": "UAA视频",
-      "version": "0.0.0.1",
-      "description": "UAA视频 · 成人视频",
-      "api": 1,
-      "adult": true,
-      "repo": "simple0907/HGhubK-releases",
-      "tag": "v0.0.0.6",
-      "sha256": {
-        "manifest.json": "70a20e595cb830d3ebe1620529ae9a4c40049876f9b54cf047ee70b8b5c5e8b0",
-        "main.js": "4cd79e3ef8ff43d3243b098ef9fa5869e7442a200b5e252d55b8ac8cfd9a6439"
-      }
     }
   ]
 }

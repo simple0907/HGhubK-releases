@@ -1,0 +1,26 @@
+{
+  "id": "uaa",
+  "name": "UAA视频",
+  "version": "0.0.0.1",
+  "description": "UAA视频 · 成人视频",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "api.25jan241318.online",
+    "api.march24168.online",
+    "api.25fb24168.online",
+    "api.t26jiu1603.com",
+    "api.t269yue1604.com",
+    "cdn.uameta.ai",
+    "cdn.gohkncn2511.com"
+  ],
+  "hostSuffixes": [
+    "uameta.ai"
+  ],
+  "baseUrl": "https://api.25jan241318.online",
+  "capabilities": [
+    "search"
+  ],
+  "allowEmptyCatalog": true
+}

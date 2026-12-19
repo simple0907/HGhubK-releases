@@ -238,6 +238,104 @@
         "manifest.json": "a63b162573fbdf2831978c71f071fbcad0577dc927b2086a646cd96ef0fd988f",
         "main.js": "2774ae356e9cf8b0b561fe07ad501a3c898c6b9f56b1022574d0d2e18b8d3b13"
       }
+    },
+    {
+      "id": "lzzy",
+      "name": "量子资源",
+      "version": "0.0.0.1",
+      "description": "综合影视 · 短剧 · 苹果CMS",
+      "api": 1,
+      "adult": false,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.7",
+      "sha256": {
+        "manifest.json": "749e179e15cf3068d90c1199f9478336616b84f28986091834587f8dfed27da2",
+        "main.js": "27d7e07b5d0cd583081e73ad3407ef3f3bc6bb2e7e81d420509564512ec1245a"
+      }
+    },
+    {
+      "id": "bfzy",
+      "name": "暴风资源",
+      "version": "0.0.0.1",
+      "description": "综合影视 · 短剧 · 苹果CMS",
+      "api": 1,
+      "adult": false,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.7",
+      "sha256": {
+        "manifest.json": "78aab1530f18f8005e2a5ad102a9abd792474499cc74d2abbcfb444bd56d37e0",
+        "main.js": "5a6fc29258f89667ecefc80172037d828705e2963f8570bf1ad30e565210995d"
+      }
+    },
+    {
+      "id": "ffzy",
+      "name": "非凡资源",
+      "version": "0.0.0.1",
+      "description": "综合影视 · 短剧 · 苹果CMS",
+      "api": 1,
+      "adult": false,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.7",
+      "sha256": {
+        "manifest.json": "27f526cb2af8972bc3828d92e02f9ae6ea166da0137b9911830160165fdaf623",
+        "main.js": "9096bb8c46e51575eddd14016aa4531ddcc4b0b7a6527983fdb408f99ba0f868"
+      }
+    },
+    {
+      "id": "jszy",
+      "name": "极速资源",
+      "version": "0.0.0.1",
+      "description": "综合影视 · 短剧 · 苹果CMS",
+      "api": 1,
+      "adult": false,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.7",
+      "sha256": {
+        "manifest.json": "f8eb60741a4bc02cb471f3c65c1e6f8fbcac87228fd56c980e298e950b178758",
+        "main.js": "f437131cd33804a57043c8bfeb782235bd783d3d925a198c2684a40b84de5baa"
+      }
+    },
+    {
+      "id": "hnzy",
+      "name": "红牛资源",
+      "version": "0.0.0.1",
+      "description": "综合影视 · 短剧 · 苹果CMS",
+      "api": 1,
+      "adult": false,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.7",
+      "sha256": {
+        "manifest.json": "fe84d0b777544ed6920fb615147a26c858e72246fb9562630d914d8f8875bbe2",
+        "main.js": "fde37389487f2a3313f5108f6576041746d0be25b58d1235fd7c0dfd77a4aed5"
+      }
+    },
+    {
+      "id": "modu",
+      "name": "魔都资源",
+      "version": "0.0.0.1",
+      "description": "综合影视 · 动漫 · 苹果CMS",
+      "api": 1,
+      "adult": false,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.7",
+      "sha256": {
+        "manifest.json": "f01c07640886b4b46d92fa98aaa6293df6600afedc1606bc2e8bf45355da0da9",
+        "main.js": "a02a6577c2eae7e456b2408ea73c41f845d01bcceed055c87b914c622b438184"
+      }
+    },
+    {
+      "id": "zy360",
+      "name": "360资源",
+      "version": "0.0.0.1",
+      "description": "综合影视 · 短剧 · 苹果CMS",
+      "api": 1,
+      "adult": false,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.7",
+      "sha256": {
+        "manifest.json": "629bb11673756ce782e0d4b47ece5b10558d4f077bc5827392ffb9975233b112",
+        "main.js": "5a501ede92709560911698daca52103b90611fbecf24e51d951d7e0c4c291065"
+      }
     }
   ]
 }

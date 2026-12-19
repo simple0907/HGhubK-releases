@@ -200,15 +200,15 @@
     {
       "id": "missav",
       "name": "MissAV",
-      "version": "0.0.0.1",
+      "version": "0.0.0.2",
       "description": "分类视频 · 在线搜索",
       "api": 1,
       "adult": true,
       "repo": "simple0907/HGhubK-releases",
-      "tag": "v0.0.0.1",
+      "tag": "v0.0.0.10",
       "sha256": {
-        "manifest.json": "fb83f308ac4a33941a55a672afd8908eecc4aa6c888135dfeecde1d199059841",
-        "main.js": "ab1932a66b1c931f5847d37338e59b68352b458d6990aa22c30a3192780f6e0d"
+        "manifest.json": "cb9300acf63f1526868532a52ba3ae5f5223da10fcd47e75c0ecf489c6495afb",
+        "main.js": "3eab08af3cf75dab01c84f01b781ca90e3b96b696737288f932f52a25b5d30c1"
       }
     },
     {
@@ -335,6 +335,468 @@
       "sha256": {
         "manifest.json": "629bb11673756ce782e0d4b47ece5b10558d4f077bc5827392ffb9975233b112",
         "main.js": "5a501ede92709560911698daca52103b90611fbecf24e51d951d7e0c4c291065"
+      }
+    },
+    {
+      "id": "18jtv",
+      "name": "18J.TV",
+      "version": "0.0.0.1",
+      "description": "18J.TV：榜单/分类、搜索、剧集选集、m3u8 播放。由阅读书源转换。域名池 18td.life / 18j.tv 双镜像自动切换（均实测详情页正常）。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "514225b2072d74ec062bc16c6f56f02e64cbbbdb38777e78432b76567371ba48",
+        "main.js": "25a9385282ef4ec8df5009c22971c552982d0b41853136c367595ce56e08333b"
+      }
+    },
+    {
+      "id": "3movs",
+      "name": "3Movs",
+      "version": "0.0.0.1",
+      "description": "3Movs - 免费成人视频 · 分类搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "f267a75963d769ad2cead11207d8abeb32265173d27fc14daf3d4898f9af7c4e",
+        "main.js": "659a66434cf632f175ad462c5d5569e434651e14a5786c9b5deff7afd520a11b"
+      }
+    },
+    {
+      "id": "av8d",
+      "name": "AV8D",
+      "version": "0.0.0.1",
+      "description": "AV8D - 免費高畫質AV線上看。1.1.0：修点播慢/拖进度缓冲久——站点分片已从 PNG 伪装的 .image 换成 .woff(干净TS)、CDN 换成 s1q2105.com；旧逻辑缓存只存子playlist的URL、命中后 prepareWebMedia 仍强制重抓一遍，每次点播都要重新跟CDN握手(冷连1~2秒)。现在把整份子playlist内容一起缓存，命中即零网络、App 直接用内存播放列表，首片/拖进度复用同一连接池。1.0.11：剔除连不上的 TikTok SSAI 广告分片域。1.0.10：档位预拉缓存 30 分钟。1.0.8：默认 720p 剔除 1080p 大分片(15.8MB)。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "66f4719b346b3a5cb69ca15937d26ff9da5dfe9ec10c3d21130283864e0e198e",
+        "main.js": "fcf6066617fcbadb4104ea84a6bc8646f23a2924a016debc1d0a5b25f05a56ea"
+      }
+    },
+    {
+      "id": "cg91",
+      "name": "91吃瓜",
+      "version": "0.0.0.1",
+      "description": "吃瓜短视频 · 分类 · 搜索 · 上传者二级页",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "960951fdfd8d68ed39e9c2755255a3e95013ab7fa34271d72e9d972aaddc38da",
+        "main.js": "02bb17caa5cb89eb990c5003a22cd69dc88a80325270453fa83ca82d4b1a1851"
+      }
+    },
+    {
+      "id": "chinax",
+      "name": "中国X站",
+      "version": "0.0.0.1",
+      "description": "中国X站 - 高清国产AV · 分类搜索；首页/分类/搜索分页统一走 /page/N.html 与 &page=N，修复首页翻页重复",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "eb09b08097b51ab302826cbf6babda9b13d2e3be28de9b32bd63c673c853945e",
+        "main.js": "37d55acd08f9bec1a78b1c0f18c7dcb4889fa86d881a6f68b666ac6772a46bd1"
+      }
+    },
+    {
+      "id": "cmy",
+      "name": "绅士风度",
+      "version": "0.0.0.1",
+      "description": "绅士风度 - 分类视频 · 在线搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "7caf20f68a6ec277c5269958e125515dbf1b875a565b53787d8f52663b157041",
+        "main.js": "191ffaa6f778b7b9b9f874d3a9312b1b1e16e851046460831ab57345ae58692a"
+      }
+    },
+    {
+      "id": "crdj",
+      "name": "91短剧",
+      "version": "0.0.0.1",
+      "description": "短剧 · 在线搜索；封面改用 new2 明文地址（原来 pic 加密图解码失败导致封面忽有忽无、加载很慢）。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "9cc6f171de3e9487839ce6bf4f6aab935143bbb42f5cded27c8791dda050172a",
+        "main.js": "3b83a36f9aabbee00124c1b5564c6fbb4ddbf499aeb0f679cbbe7c8a65845ebd"
+      }
+    },
+    {
+      "id": "djweb51",
+      "name": "51短剧",
+      "version": "0.0.0.1",
+      "description": "51短剧（51djweb.com）：AI成人短剧/51原创/AI漫剧/AI换脸/AI魔改/专题/热播榜 + 首页18个热门标签（都市/古风/奇幻/现代/职场/逆袭/校园/绿帽/熟女/母子/乱伦/系统/仙侠/后宫/大男主/性转/脑洞/御姐），搜索、多分集播放。详情页内联 videoInitialData 提供全部分集；51原创/AI换脸/AI魔改没有 tracking 字段，集数从 body data-history 的 total 读取。播放走 /api/videos/{id}/play 现取带 auth_key 的 m3u8 直链。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "5fd8bf188a32c182cba6e935a12dd351c6ab3e3267f843aab855e8e4faaaed34",
+        "main.js": "3873f2db76e78d4845a5d62e0c47b1c21ccd88e79cd7024c2c6024a879b33e4d"
+      }
+    },
+    {
+      "id": "eporner",
+      "name": "EPORNER",
+      "version": "0.0.0.1",
+      "description": "EPORNER：最新 / 最佳 / 评分 / 最多观看 + 分类 + 搜索，官方 JSON 接口，HLS（最高 1080p）。界面英文。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "3e1c1ed1dd057df051a46f310221dadae5a31704a6f6ac6dc6d8590ec2f0839d",
+        "main.js": "ee3a311d7d23976263aefebec638273ad98a62c1d73be82d537311441c0d9ceb"
+      }
+    },
+    {
+      "id": "hscangku",
+      "name": "黄色仓库",
+      "version": "0.0.0.1",
+      "description": "黄色仓库 - 最新/日韩/国产/欧美/动漫；首页翻页改用 /vodtype/1/page/N，修复主域名 404 导致的首页第二页空白",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "894bf15e148f74b9a231024a09f7ac814e7a81577dca4bfde25576462b73f5f4",
+        "main.js": "3ab83984b6483071d365a839fa10e5d70104f8ff302dc2d2111eff0fd36d29d1"
+      }
+    },
+    {
+      "id": "htdj8",
+      "name": "黄桃 AI",
+      "version": "0.0.0.1",
+      "description": "AI 生成短剧，546 部，按现代/古装/动漫分类",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "042e76ce501aaa47dc4c5490b648ed257c8032e5b751badc02a8c08c27d7c84d",
+        "main.js": "2be56726a240357127dfea20a0cc8f1ab9b01928055780bb5c6debe901e5bda0"
+      }
+    },
+    {
+      "id": "huangtao",
+      "name": "黄桃",
+      "version": "0.0.0.1",
+      "description": "永久域名 aihuangdou.com，全免费",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "9a73211c983a53c3c3ba12d29ee76f911f1c95496d06b1f1ba69ebe51a88be21",
+        "main.js": "4b32d3a55761f2271703141427034fce5fba0616b1b6a22759803bec405e1b6f"
+      }
+    },
+    {
+      "id": "javtiful",
+      "name": "Javtiful",
+      "version": "0.0.0.1",
+      "description": "Javtiful：最新、分类、频道、女优与搜索；适配站点改版——ticket 仍在 watch-config，播放端点改为前端自拼 /video/{id}/playback，POST 返回 MP4/HLS 线路；列表按番号去重，同片减码版与原版不再重复显示。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "7e6eeb9d0cee7f9378a4892a4fe453dff504c306087a4288746ce23d821302e1",
+        "main.js": "93e612f5c9531efa7e93f35465cc6b054b90ec64d3d1b5459cc36e1f3596bd7a"
+      }
+    },
+    {
+      "id": "jptt",
+      "name": "禁片天堂",
+      "version": "0.0.0.1",
+      "description": "禁片天堂 - 日本AV在线看 · 番号搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "bc891c4b52b43d9237a74f703f2be6bc70b50f999caed4149f126381f7b4645f",
+        "main.js": "2f3fd8faa8f8fcd1ab4e89a58cd9d0dbe10da2fca241332f11b5b8ce59b4f6fe"
+      }
+    },
+    {
+      "id": "kanliao",
+      "name": "今日看料",
+      "version": "0.0.0.1",
+      "description": "吃瓜短视频 · 分类 · 搜索 · 上传者二级页。1.0.5：回退列表集数改动——列表页仍用 1 集占位（卡片角标有数字），点进详情拿到真实集数后由宿主缓存回写自我修正；此前留 0 导致角标整块消失。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "03d6a1ad507cf8b8e63100bc7433d63a5c184aa44ae2765a6977e93cfacb1af2",
+        "main.js": "d1def7fc893ae683a6d57fb33518a7e70db5cb52f34157cb0a05453cb713ace8"
+      }
+    },
+    {
+      "id": "madou",
+      "name": "麻豆社",
+      "version": "0.0.0.1",
+      "description": "麻豆社（madou.club）：最新 / 点赞排行 / 12 个频道 + 搜索，HLS（AES-128）。中文内容。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "3c3e6c3a94140bb607dc2d3a65145763bbc7fc7c890b295427c1b5620bd5bc68",
+        "main.js": "923344bfb7ad106730339015fc2fa4aef8aa3b2ccde9f7f8ddc72a01aec3b8bf"
+      }
+    },
+    {
+      "id": "mg2048",
+      "name": "2048核基地",
+      "version": "0.0.0.1",
+      "description": "2048 核基地（麻豆 AI）：吃瓜帖 + 麻豆原创AI + 成人短剧。搜索改用站点 /api/v1/search，短剧和剧名都能搜到（旧版 /posts?q= 搜不到短剧）；搜剧名自动落到可播的合并剧。短剧跨页按剧名合并，「少妇白洁」分散多页的 21 集归成一部、点进去顺序选集；识别「第N集/中文集/EP/PE/（第N集）」等杂格式，同集去重。索引覆盖 200 页、15 分钟刷新，新剧新集自动并入。播放走 m3u8 解码，封面走 image/proxy。站点换域名频繁，API 与解码基址每次从入口脚本现取。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "0cd15e3c78bd76cc8bf86060fa696e1afdec27721566a90bbd172816a05e0064",
+        "main.js": "0b3cf2efdefa0bb53afdfe30e30f50781782d8f3fc49ad08849513fc7f98ef4e"
+      }
+    },
+    {
+      "id": "myjav",
+      "name": "MyJav",
+      "version": "0.0.0.1",
+      "description": "MyJav（cn.myjav.tv）：日本AV，最新 + 无码 + 8 个热门标签分类 + 搜索 + 演员作品页，单集长视频，HLS（AES-128）。与 xChina 同 CDN，解析番号/时长/演员/片商/系列/发布日。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "6add7f79d989b7fa03a59c314fc128963f5c6b56f393cb5a65ff5d9ce1cd7804",
+        "main.js": "49ab1aead6b00fbfc6b5185a9da59e8125daa65eb5a921aab5b072d19d5bb97c"
+      }
+    },
+    {
+      "id": "njavtv",
+      "name": "nJAV",
+      "version": "0.0.0.1",
+      "description": "nJAV - 高清 AV 在线看 · 分类搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "2931d43b5b4fead40b2b936da70c9ef31cdadcb7f44b6297fd664cff0c7d140e",
+        "main.js": "37ee16d51dad5a917e7c869fa09d8a84132bcca86238e72c8832b874c59922ca"
+      }
+    },
+    {
+      "id": "p91a",
+      "name": "91porna",
+      "version": "0.0.0.1",
+      "description": "91porna：10 个分类 + 搜索，单集长视频，HLS（AES-128）。详情页阶段预取播放列表，点播放零请求。1.10.2：封面加密地址转换为 new2.hfdqcn.cn 明文图，修复封面加载慢；1.10.0：新增作者/上传者识别与作者二级页。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "b7a0a1de07a7c5e91d3a94250fe3d1d7296f70a00252c9968b6a2e34cfbe4225",
+        "main.js": "c3373e0df60d43a4381c5bf842b44d3948ae9639000e07e3fcf60b49ee3921f0"
+      }
+    },
+    {
+      "id": "p91y",
+      "name": "九色 91porny",
+      "version": "0.0.0.1",
+      "description": "91porny（九色）：精品/蝌蚪/SWAG/麻豆 4 个分类 + 搜索。HLS 与 MP4 都支持（MP4 改为直读），详情页预取，点播放零请求。1.2.3：①修复快进后要缓冲十来秒——蝌蚪/SWAG 的 MP4 以前被包成「单段 HLS」，整片算一个分片，seek 只能从片头重读；实测该 CDN 支持 Range（206）、文件 faststart（moov 在头），改为直读后快进基本秒开，并补了 cdnkdjs.com 白名单。②详情时长按铁律补 durationText（精品/蝌蚪/SWAG 取页面 video:duration，麻豆页面没有则用列表卡片兜底）。1.2.4：修搜索四问题——①同一视频多 code 导致重复显示，按标题去重；②点作者看到不相干视频，改为抓真实 /author/ 主页而非全文搜索；③偶发空壳页被当成「没有该结果」，改为抛错触发验证重试；④过滤「正在转码」占位卡。1.2.5：修 1.2.4 引入的回归——站点对「无搜索结果」返回 HTTP 404（正文其实是完整的空结果页），底层遇到非 2xx 会直接抛错，导致界面报「搜索失败 HTTP 404」；改为请求时声明 anyStatus，把 404 正文交回模块判断，无结果时正常显示空列表。1.2.6：长关键词自动降级重搜——站点搜索是「整串连续匹配标题」、不分词也无长度上限，差一个字或中间多个「与」就 0 条（搜「出轨人妻与老公语音通话」0 条，而标题写的是「外音通话」）；现在原词 0 条时按比例截短/去虚词重试（最多 3 次、命中即停），把原本想找的那批捞回来。1.2.7：修详情页作者与时长——①作者显示成站内合集名（如「九色国产」），因为推荐位里它出现 24 次、真实作者只出现 1 次，全页投票必然选错；改为「信息区里只出现一个作者就直接采信」；②12 分钟的视频显示成 00:12，因为部分页面 video:duration 单位是分钟却被当秒，改为优先用 JSON-LD 的 PT…S（精确到秒）。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "8b8a2b0ccddf2d7f2196fd6a48f423cb04790ce2b326779ca581034fc575a41b",
+        "main.js": "5a42d791f6ce07144e0020c6925662ebeae78e7244d5b4a1a1a4e58ff040ac78"
+      }
+    },
+    {
+      "id": "ppp",
+      "name": "PPP.Porn",
+      "version": "0.0.0.1",
+      "description": "PPP.Porn（精選亞洲素人）：最新 + 12 個分類 + 搜尋，HLS（AES-128，4 秒分片，可隨意拖動）。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "e611095399cff30b0a72ce701432ca3e508e613e012af2752f8970fcfb84a5ab",
+        "main.js": "bbd89f0035059f4fd3f344ce703118492e7bcc1c42fb315b1de3cdb13e765d48"
+      }
+    },
+    {
+      "id": "shandian",
+      "name": "闪电资源",
+      "version": "0.0.0.1",
+      "description": "闪电源单站模块（sdzyapi.com）：保留 23 个实分类（均为存量 50 部以上，含 4K电影、写真热舞）：「全部」按保留分类过滤，站点上已删分类的片不会出现。MacCMS 采集接口直连，多线路 m3u8 探测择优。闪电官方不提供关键词搜索，故本模块不开放搜索。字段按规范映射：演员/导演/标签/更新时间/集数均取接口真实值，拿不到的不硬造。",
+      "api": 1,
+      "adult": false,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "134d3cbc17e45c7dc46c74fbafa8ee33812827ad992aedf1d6995d25002d1d26",
+        "main.js": "d33b725974a75a0ce47c1c1bd9448a930cf20c76cfee8f651ddeed9b09c206b0"
+      }
+    },
+    {
+      "id": "shise",
+      "name": "视色 shise",
+      "version": "0.0.0.1",
+      "description": "视色（shise.me）：最新 + 分类页 7 个主系列（中文AV/日本AV/模特私拍/业余拍摄/情色电影/其他影片/AI视频）+ 搜索 + 作者作品页，单集长视频，HLS（AES-128）。与 xChina 同套程序。1.0.2 重写详情解析：JSON.parse 取演员（多演员全列、有模特页的带 id）、修正系列/时长/发行，不再把侧栏推荐位误当作者。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "a697362b1dedad6d72f054ba8913c562be9bac1d84d6be549da805387e060064",
+        "main.js": "5ae0aa2a648c8c3f62dab85641136124077ce34e1fe4ad1dfb5423fd4704d96f"
+      }
+    },
+    {
+      "id": "viral",
+      "name": "ViralXXX",
+      "version": "0.0.0.1",
+      "description": "2.0.1：把深喉/大屁股/荡妇/妈妈/乱伦/熟妇/户外/肛交/脱衣舞 9 个点名类目置顶到「最新」之后，打开即见。2.0.0：按用户要求把分类从 457 精简到 100 个常规类目，解决分类过多导致切换卡、封面加载慢的问题（不动 App）。剔除机翻费解与过小众类目，机翻生硬的名字改地道。viralxxxporn.com（病毒式 XXX / OnlyFans 泄露）：中文界面，100 个分类 + 搜索（支持翻页），单集长视频，MP4 直链（480p/720p/1080p）；演员与发布者双入口分别点进看作品。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "288565bc32ee4b1b07f64278d8bda39d1158e7de9e60796ecd254fd0a6407f03",
+        "main.js": "ed3adb93e72286c8f9ba36a608dd1d373d4b85c2738d56d4179655736c9829f1"
+      }
+    },
+    {
+      "id": "wowxxx",
+      "name": "WOWXXX",
+      "version": "0.0.0.1",
+      "description": "1.0.1：逐个实测站点分类视频数，剔除 33 个少于 50 部的冷门类目（taxi/amsterdam 等），分类静态固化为 64 个 + 3 个精选入口 = 67 个，首页不再抓站点分类索引。1.0.0：WOWXXX.TO（原 WOW.XXX）中文站：分类 · 最新/热门 · 搜索 · 女优作品页。列表与详情均为服务端渲染，详情 JSON-LD 提供时长与上传日期，信息区提供女优/片商/类别；视频为带时效 token 的直链 mp4，播放前重新取详情刷新地址。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "9e5963df97f3e188e33f0d13bcfb0f7347b284e954cc92b14a13785955a0cd0e",
+        "main.js": "315f90d1b6e0db81838c615c9f3382414ec26e1f9e921a789bcafd6348ca4346"
+      }
+    },
+    {
+      "id": "xchina",
+      "name": "小黄书 xChina",
+      "version": "0.0.0.1",
+      "description": "xChina（小黄书）：最新 + 全部分类（/categories 页 5 个大类：国产/日本AV/电影/AI视频/其他，加 65 个系列厂牌：麻豆/糖心/蜜桃/星空/香蕉/天美/果冻/精东/模特私拍/热舞/直播 等，共 71 个分类）+ 搜索，单集长视频，HLS（AES-128）。1.7.0 分类扩全：按 /categories 页把全部视频分类/系列厂牌做进分类列表（fiction 成人小说、photo 情色套图非视频不收录）。1.6.0 搜索相关性重排（标题含完整关键词置顶，修「美琳」精确结果沉底）。1.5.0 修复搜索/分类无限加载。详情解析用 JSON.parse 取 JSON-LD，多演员全列、有模特页的带 id。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "543fcc4089c37e65fe9cd507388d1cfaf23ddda78974a3f1af5e054efc40e00a",
+        "main.js": "6fcdcf2cfe4c9adeb328d503b4b9ba8cc1e6776b2ac6cf4a1e8b20a3e91a5548"
+      }
+    },
+    {
+      "id": "xhamster",
+      "name": "xHamster",
+      "version": "0.0.0.1",
+      "description": "xHamster：趋势 / 最新 / 本周最佳 / 50+ 中文分类 + 搜索，HLS 最高 1080p。1.0.2：修复分类翻页加载不出视频——分类翻页 URL 改为站点真实的路径式 /{path}/{n}（旧 ?page=N 被忽略、永远拿第 1 页）；hasMore 用 SSR paginationProps.lastPageNumber 判末页（搜索用 pagination.maxPages）；越界 404 返回空；修复 /hd 与 /4k 卡片解析（layoutPage.trendingVideoListProps）。1.0.1：单档 m3u8 直接起播（封顶 1080p），起播更快、拖动缓冲更稳。1.0.0：从 SSR initials 解析列表/详情，逆向 xplayer.js 解密播放源，字段含时长 / 演员 / 作者 / 标签 / 发布日期。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "f3cefae699614d121e140efb330ae8aec0e6183d1843e7b9b1d4b3a225774dd0",
+        "main.js": "2bc48875e534ae4e3c2c5730e4a121198659feb3fa2f2115b2f2b3f2158a3c40"
+      }
+    },
+    {
+      "id": "xiaoou",
+      "name": "小欧视频",
+      "version": "0.0.0.1",
+      "description": "小欧视频 - 分类视频 · 在线搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "4bc8931c5a818b227a7500f79dee1dfd3b1ac193a61224b0e62ab0915e545148",
+        "main.js": "e8eea5a99e520eef212fa932ce5a08deeea083c87330ba72d59165bb13daa0ab"
+      }
+    },
+    {
+      "id": "xnxx",
+      "name": "XNXX",
+      "version": "0.0.0.1",
+      "description": "XNXX：热门 / 本月最佳 / 标签 / 分类 + 搜索，HLS 最高 1080p。与 XVIDEOS 同门，1.0.0 按真实页面核对列表、详情与播放源。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "2aa51aad179764cb6a45125f889e0277dfd5ca67e7f1548c969b2fc42685985f",
+        "main.js": "83258f55d3648d03a1bc3ea9a937525c003cfc320976728496ec0433facc5bf4"
+      }
+    },
+    {
+      "id": "xvideos2",
+      "name": "XVIDEOS",
+      "version": "0.0.0.1",
+      "description": "XVIDEOS：最新 / 本月最佳 / 标签 / 全部分类 + 搜索，自带中文界面，HLS（最高 1080p）。1.3.2：接入站点全部 38 个 /c/ 分类（剔除同性/变性及未成年风险类目，共 41 个入口）；1.3.1：作者页改走站点 JSON 接口加载全部作品；详情补全上传者、女优、标签与发布日期，卡片显示时长 / 清晰度 / 字幕。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "49c29fdac8c5b6248942b8977bf6cce96bd064d5a8c53f94767c31930508dc69",
+        "main.js": "e193ae3ab959cda038afb7afb40b32e00cc56623b78b0ccc016db16dabd4ec14"
+      }
+    },
+    {
+      "id": "yesheai",
+      "name": "夜社",
+      "version": "0.0.0.1",
+      "description": "短剧 · 在线搜索。列表/搜索卡片角标「N集」解析成 totalEpisode，App 列表直接显示集数（原来只有 remark，列表不显示、要点进详情才看得到）。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "028e501b35d37ddeec6b63bea859f062387201f9cb3752d966464e26a2cbfc64",
+        "main.js": "9671adefb25fcca34ffb79614d8b8cfd3b0a03dd3eb64022b83a79040dfde612"
+      }
+    },
+    {
+      "id": "yeshezy1",
+      "name": "夜社资源",
+      "version": "0.0.0.1",
+      "description": "夜社资源（yeshezy1.com）：视频/短剧/日本AV/有声/影视，MacCMS 模板，详情页内联 m3u8 直链，多分集播放。修复列表/搜索卡片多集条目显示「1集」的问题（角标共N集现在解析为 totalEpisode）。写真/漫画/小说非视频内容不纳入。",
+      "api": 1,
+      "adult": true,
+      "repo": "simple0907/HGhubK-releases",
+      "tag": "v0.0.0.9",
+      "sha256": {
+        "manifest.json": "9ee77c46a732e15384ee2d9225b021f11c7c97d1da6b631a8918cb2d72a4a872",
+        "main.js": "8bba6b1642b3bcff61ef2704fe919d201b704da715af94f555632d7cdef0cf65"
       }
     }
   ]

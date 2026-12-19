@@ -1,0 +1,16 @@
+{
+  "id": "huangtao",
+  "name": "黄桃",
+  "version": "0.0.0.1",
+  "description": "永久域名 aihuangdou.com，全免费",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "aihuangdou.com"
+  ],
+  "capabilities": [
+    "search"
+  ],
+  "baseUrl": "https://aihuangdou.com"
+}

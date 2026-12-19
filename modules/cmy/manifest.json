@@ -1,0 +1,26 @@
+{
+  "id": "cmy",
+  "name": "绅士风度",
+  "version": "0.0.0.1",
+  "description": "绅士风度 - 分类视频 · 在线搜索",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "cmy6666.com",
+    "www.cmy6666.com",
+    "abc111.club",
+    "www.abc111.club"
+  ],
+  "capabilities": [
+    "search"
+  ],
+  "aliases": [
+    "cmy6666.com",
+    "www.cmy6666.com",
+    "abc111.club",
+    "www.abc111.club"
+  ],
+  "baseUrl": "https://cmy6666.com",
+  "allowEmptyCatalog": false
+}

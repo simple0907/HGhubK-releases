@@ -1,12 +1,12 @@
 {
-  "version": "1.0.8",
-  "published_at": "2026-12-17",
-  "notes": "KGhub V1.0.8：热更新（App内下载APK→多源重试+sha256→进度窗「后台更新」→通知栏进度→自动安装）；已安装页「检查站源更新」刷新按钮。",
+  "version": "1.0.9",
+  "published_at": "2026-12-19",
+  "notes": "KGhub V1.0.9：设置 › 隐私 新增「启动时恢复默认站源」开关与「默认站源」选择（初始为红果）；新增下架模块自动清理；新增 7 个苹果 CMS 站源（量子资源、暴风资源、非凡资源、极速资源、红牛资源、魔都资源、360 资源），免认证码即可使用。",
   "min_version": "",
   "android": {
-    "arm64": "https://github.com/simple0907/HGhubK-releases/releases/download/kghub-v1.0.8/kghub-1.0.8+1-arm64-v8a.apk",
+    "arm64": "https://github.com/simple0907/HGhubK-releases/releases/download/kghub-v1.0.9/kghub-1.0.9+1-arm64-v8a.apk",
     "arm": "",
     "x86_64": ""
   },
-  "sha256": "19baf819d3e114dd7f9949b396ffc9c3a120f94621709733d8c818f59deddf24"
+  "sha256": "a020e36b7c43d69ddd518d0f93392a2e257612d3f54eec8f9bb65f444381d4d1"
 }

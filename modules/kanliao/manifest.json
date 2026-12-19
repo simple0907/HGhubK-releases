@@ -1,10 +1,10 @@
 {
   "id": "kanliao",
   "name": "今日看料",
-  "version": "0.0.0.2",
+  "version": "0.0.0.3",
   "description": "吃瓜短视频 · 分类 · 搜索 · 上传者二级页。1.0.5：回退列表集数改动——列表页仍用 1 集占位（卡片角标有数字），点进详情拿到真实集数后由宿主缓存回写自我修正；此前留 0 导致角标整块消失。",
   "runtime": "js",
-  "category": "direct",
+  "category": "proxied",
   "language": "chinese",
   "api": 1,
   "adult": true,

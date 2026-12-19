@@ -1,10 +1,10 @@
 {
   "id": "cg91",
   "name": "91吃瓜",
-  "version": "0.0.0.2",
+  "version": "0.0.0.3",
   "description": "吃瓜短视频 · 分类 · 搜索 · 上传者二级页",
   "runtime": "js",
-  "category": "direct",
+  "category": "proxied",
   "language": "chinese",
   "api": 1,
   "adult": true,

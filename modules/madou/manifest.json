@@ -1,10 +1,10 @@
 {
   "id": "madou",
   "name": "麻豆社",
-  "version": "0.0.0.2",
+  "version": "0.0.0.3",
   "description": "麻豆社（madou.club）：最新 / 点赞排行 / 12 个频道 + 搜索，HLS（AES-128）。中文内容。",
   "runtime": "js",
-  "category": "direct",
+  "category": "proxied",
   "language": "chinese",
   "api": 1,
   "adult": true,

@@ -1,10 +1,10 @@
 {
   "id": "huangju",
   "name": "剧果",
-  "version": "0.0.0.2",
+  "version": "0.0.0.3",
   "description": "热门 · 最新 · 分类短剧",
   "runtime": "js",
-  "category": "direct",
+  "category": "proxied",
   "language": "chinese",
   "api": 1,
   "adult": true,

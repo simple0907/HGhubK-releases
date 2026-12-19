@@ -1,10 +1,10 @@
 {
   "id": "18jtv",
   "name": "18J.TV",
-  "version": "0.0.0.2",
+  "version": "0.0.0.3",
   "description": "18J.TV：榜单/分类、搜索、剧集选集、m3u8 播放。由阅读书源转换。域名池 18td.life / 18j.tv 双镜像自动切换（均实测详情页正常）。",
   "runtime": "js",
-  "category": "direct",
+  "category": "proxied",
   "language": "chinese",
   "api": 1,
   "adult": true,

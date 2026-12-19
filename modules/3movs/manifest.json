@@ -1,10 +1,10 @@
 {
   "id": "3movs",
   "name": "3Movs",
-  "version": "0.0.0.2",
+  "version": "0.0.0.3",
   "description": "3Movs - 免费成人视频 · 分类搜索",
   "runtime": "js",
-  "category": "proxied",
+  "category": "direct",
   "language": "foreign",
   "api": 1,
   "adult": true,

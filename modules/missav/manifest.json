@@ -1,9 +1,11 @@
 {
   "id": "missav",
   "name": "MissAV",
-  "version": "0.0.0.2",
+  "version": "0.0.0.3",
   "description": "分类视频 · 在线搜索 · 无码厂牌 · 热门榜单",
   "runtime": "js",
+  "category": "proxied",
+  "language": "foreign",
   "api": 1,
   "adult": true,
   "hosts": [

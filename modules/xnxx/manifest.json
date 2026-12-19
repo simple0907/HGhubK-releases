@@ -1,9 +1,11 @@
 {
   "id": "xnxx",
   "name": "XNXX",
-  "version": "0.0.0.1",
+  "version": "0.0.0.2",
   "description": "XNXX：热门 / 本月最佳 / 标签 / 分类 + 搜索，HLS 最高 1080p。与 XVIDEOS 同门，1.0.0 按真实页面核对列表、详情与播放源。",
   "runtime": "js",
+  "category": "proxied",
+  "language": "foreign",
   "api": 1,
   "adult": true,
   "hosts": [

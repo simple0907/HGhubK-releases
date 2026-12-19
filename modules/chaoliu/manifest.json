@@ -1,9 +1,11 @@
 {
   "id": "chaoliu",
   "name": "潮流AV",
-  "version": "0.0.0.3",
+  "version": "0.0.0.4",
   "description": "分类视频 · 在线搜索 · 1080P/720P",
   "runtime": "js",
+  "category": "direct",
+  "language": "chinese",
   "api": 1,
   "adult": true,
   "hosts": [

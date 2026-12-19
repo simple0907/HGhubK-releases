@@ -1,9 +1,11 @@
 {
   "id": "taiquan",
   "name": "泰圈",
-  "version": "0.0.0.1",
+  "version": "0.0.0.2",
   "description": "泰剧 · 泰影 · 华语 · 短剧",
   "runtime": "js",
+  "category": "common",
+  "language": "any",
   "api": 2,
   "adult": false,
   "hosts": [

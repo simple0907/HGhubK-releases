@@ -1,9 +1,11 @@
 {
   "id": "duanju-one",
   "name": "短剧one",
-  "version": "0.0.0.1",
+  "version": "0.0.0.2",
   "description": "AI 短剧 · 分类浏览 · 在线搜索",
   "runtime": "js",
+  "category": "direct",
+  "language": "chinese",
   "api": 1,
   "adult": true,
   "hosts": [

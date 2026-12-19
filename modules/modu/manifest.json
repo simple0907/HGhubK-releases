@@ -1,9 +1,11 @@
 {
   "id": "modu",
   "name": "魔都资源",
-  "version": "0.0.0.1",
+  "version": "0.0.0.2",
   "description": "综合影视 · 动漫 · 苹果CMS",
   "runtime": "js",
+  "category": "common",
+  "language": "any",
   "api": 1,
   "adult": false,
   "hosts": [

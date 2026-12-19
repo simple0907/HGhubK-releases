@@ -1,9 +1,11 @@
 {
   "id": "jinguoduanju",
   "name": "禁果短剧",
-  "version": "0.0.0.1",
+  "version": "0.0.0.2",
   "description": "推荐 · 分类短剧 · 在线搜索",
   "runtime": "js",
+  "category": "direct",
+  "language": "chinese",
   "api": 1,
   "adult": true,
   "hosts": [

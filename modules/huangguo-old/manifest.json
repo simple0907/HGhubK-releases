@@ -1,9 +1,11 @@
 {
   "id": "huangguo-old",
   "name": "黄果旧版",
-  "version": "0.0.0.2",
+  "version": "0.0.0.3",
   "description": "旧 API 剧库",
   "runtime": "js",
+  "category": "direct",
+  "language": "chinese",
   "api": 2,
   "adult": true,
   "hosts": [

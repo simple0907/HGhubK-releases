@@ -1,9 +1,11 @@
 {
   "id": "xiaoou",
   "name": "小欧视频",
-  "version": "0.0.0.1",
+  "version": "0.0.0.2",
   "description": "小欧视频 - 分类视频 · 在线搜索",
   "runtime": "js",
+  "category": "direct",
+  "language": "chinese",
   "api": 1,
   "adult": true,
   "hosts": [

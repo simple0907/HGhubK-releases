@@ -1,9 +1,11 @@
 {
   "id": "njavtv",
   "name": "nJAV",
-  "version": "0.0.0.1",
+  "version": "0.0.0.2",
   "description": "nJAV - 高清 AV 在线看 · 分类搜索",
   "runtime": "js",
+  "category": "direct",
+  "language": "chinese",
   "api": 1,
   "adult": true,
   "hosts": [

@@ -1,9 +1,11 @@
 {
   "id": "beabox",
   "name": "笔盒",
-  "version": "0.0.0.2",
+  "version": "0.0.0.3",
   "description": "分类视频 · 在线搜索",
   "runtime": "js",
+  "category": "direct",
+  "language": "chinese",
   "api": 2,
   "adult": true,
   "hosts": [

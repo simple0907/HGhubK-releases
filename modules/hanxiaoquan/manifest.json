@@ -1,9 +1,11 @@
 {
   "id": "hanxiaoquan",
   "name": "韩小圈",
-  "version": "0.0.0.2",
+  "version": "0.0.0.3",
   "description": "韩剧 · 韩国电影 · 综艺动漫",
   "runtime": "js",
+  "category": "common",
+  "language": "any",
   "api": 1,
   "adult": false,
   "hosts": [

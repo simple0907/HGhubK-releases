@@ -1,9 +1,11 @@
 {
   "id": "ppp",
   "name": "PPP.Porn",
-  "version": "0.0.0.1",
+  "version": "0.0.0.2",
   "description": "PPP.Porn（精選亞洲素人）：最新 + 12 個分類 + 搜尋，HLS（AES-128，4 秒分片，可隨意拖動）。",
   "runtime": "js",
+  "category": "direct",
+  "language": "foreign",
   "api": 1,
   "adult": true,
   "hosts": [

@@ -1,9 +1,11 @@
 {
   "id": "huangguoai",
   "name": "HGhubK",
-  "version": "0.0.0.3",
+  "version": "0.0.0.4",
   "description": "黄果短剧 · HGhubK 多源自动选线",
   "runtime": "js",
+  "category": "direct",
+  "language": "chinese",
   "api": 2,
   "adult": true,
   "hosts": [

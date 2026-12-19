@@ -1,9 +1,11 @@
 {
   "id": "ikanbot",
   "name": "爱看机器人",
-  "version": "0.0.0.1",
+  "version": "0.0.0.2",
   "description": "爱看机器人（ikanbot）——全网聚合搜索式影视源，多线路可切换",
   "runtime": "js",
+  "category": "common",
+  "language": "any",
   "api": 1,
   "adult": false,
   "baseUrl": "https://movie.douban.com",

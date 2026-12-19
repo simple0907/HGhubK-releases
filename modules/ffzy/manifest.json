@@ -1,9 +1,11 @@
 {
   "id": "ffzy",
   "name": "非凡资源",
-  "version": "0.0.0.1",
+  "version": "0.0.0.2",
   "description": "综合影视 · 短剧 · 苹果CMS",
   "runtime": "js",
+  "category": "common",
+  "language": "any",
   "api": 1,
   "adult": false,
   "hosts": [

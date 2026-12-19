@@ -1595,20 +1595,6 @@ function appRequest(method, path, extra, payload, options) {
     }
     const code = firstNonEmpty(mapString(result, "code", "Code", "status_code"), mapString(nested(result, "BaseResp"), "StatusCode"));
     if (code !== "" && code !== "0") {
-      if (signed && rotations < deviceRotations) {
-        try {
-          ensureDevice(helper, deviceId);
-          registerError = null;
-          rotations++;
-          [deviceId, installId] = deviceOf(currentState(), helper);
-          query.device_id = deviceId;
-          query.iid = installId;
-          attempt--;
-          continue;
-        } catch (error) {
-          registerError = error;
-        }
-      }
       throw new Error("红果 App 接口暂不可用（" + truncate(code, 20) + "）");
     }
     return result;
@@ -2284,13 +2270,6 @@ function resolveVideoMedia(task) {
     nativeError = error;
   }
   try {
-    const [rejected] = deviceOf(currentState(), false);
-    ensureDevice(false, rejected);
-    return appMedia(videoId);
-  } catch (retryError) {
-    nativeError = retryError;
-  }
-  try {
     return webMedia(seriesId, videoId);
   } catch (pageError) {
     throw new Error("红果 App 取流失败：" + message(nativeError) + "；网页取流失败：" + message(pageError));
@@ -2642,10 +2621,15 @@ function fallbackVariants(data) {
 }
 
 function fetchFallbackPlay(endpoint, codecType) {
-  const pattern = /([?&])codec_type=[^&]*/;
-  const address = pattern.test(endpoint)
-    ? endpoint.replace(pattern, "$1codec_type=" + codecType)
-    : endpoint + (endpoint.includes("?") ? "&" : "?") + "codec_type=" + codecType;
+  const replaceParam = (address, name, value) => {
+    const pattern = new RegExp("([?&])" + name + "=[^&]*");
+    if (pattern.test(address)) {
+      return address.replace(pattern, "$1" + name + "=" + value);
+    }
+    return address + (address.includes("?") ? "&" : "?") + name + "=" + value;
+  };
+  let address = replaceParam(endpoint, "codec_type", codecType);
+  address = replaceParam(address, "stream_type", "plain");
   let response;
   try {
     response = host.fetch({
@@ -2683,7 +2667,7 @@ function fallbackMedia(model, original) {
       const data = fetchFallbackPlay(endpoint, codecType);
       return selectAppMedia({ video_list: fallbackVariants(data), video_duration: mapString(data, "video_duration") });
     } catch (error) {
-      if (!error.noCompatibleMedia) {
+      if (!error.noCompatibleMedia && !error.unsupportedPlayUrl) {
         throw new Error(message(original) + "；备用线路：" + message(error));
       }
       lastError = error;

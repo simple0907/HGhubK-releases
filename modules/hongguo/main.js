@@ -1595,6 +1595,20 @@ function appRequest(method, path, extra, payload, options) {
     }
     const code = firstNonEmpty(mapString(result, "code", "Code", "status_code"), mapString(nested(result, "BaseResp"), "StatusCode"));
     if (code !== "" && code !== "0") {
+      if (signed && rotations < deviceRotations) {
+        try {
+          ensureDevice(helper, deviceId);
+          registerError = null;
+          rotations++;
+          [deviceId, installId] = deviceOf(currentState(), helper);
+          query.device_id = deviceId;
+          query.iid = installId;
+          attempt--;
+          continue;
+        } catch (error) {
+          registerError = error;
+        }
+      }
       throw new Error("红果 App 接口暂不可用（" + truncate(code, 20) + "）");
     }
     return result;
@@ -2268,6 +2282,13 @@ function resolveVideoMedia(task) {
     return appMedia(videoId);
   } catch (error) {
     nativeError = error;
+  }
+  try {
+    const [rejected] = deviceOf(currentState(), false);
+    ensureDevice(false, rejected);
+    return appMedia(videoId);
+  } catch (retryError) {
+    nativeError = retryError;
   }
   try {
     return webMedia(seriesId, videoId);

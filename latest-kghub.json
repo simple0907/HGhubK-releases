@@ -1,1 +1,12 @@
-null
+{
+  "version": "1.0.13",
+  "published_at": "2026-12-19",
+  "notes": "KGhub V1.0.13：切换站源面板高度固定，超出可滑动，不再随分类切换而跳动；从常用资源切到「免梯子 / 需要梯子」时默认选中「中文」；修复已安装页分类筛选，选「免梯子 / 需要梯子」后不再出现空列表，模块可正常显示。",
+  "min_version": "",
+  "android": {
+    "arm64": "https://github.com/simple0907/HGhubK-releases/releases/download/kghub-v1.0.13/kghub-1.0.13+1-arm64-v8a.apk",
+    "arm": "",
+    "x86_64": ""
+  },
+  "sha256": "550EB1F94650F7B5690BE286CE7FC658155B42CBDE9774E685DD5D49A7ED0526"
+}

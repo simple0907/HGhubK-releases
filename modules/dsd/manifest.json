@@ -1,7 +1,7 @@
 {
   "id": "dsd",
   "name": "帝果",
-  "version": "0.0.0.1",
+  "version": "0.0.0.2",
   "description": "分类视频 · 在线搜索",
   "runtime": "js",
   "api": 1,

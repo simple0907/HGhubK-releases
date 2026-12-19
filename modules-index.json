@@ -32,15 +32,15 @@
     {
       "id": "dsd",
       "name": "帝果",
-      "version": "0.0.0.1",
+      "version": "0.0.0.2",
       "description": "分类视频 · 在线搜索",
       "api": 1,
       "adult": true,
       "repo": "simple0907/HGhubK-releases",
-      "tag": "v0.0.0.1",
+      "tag": "v0.0.0.10",
       "sha256": {
-        "manifest.json": "9da42a81496e42a74ae7d894da5f8fad2fc0d46e0b4f51a28eb85549b1f1df2f",
-        "main.js": "265afa272ac65273ec5d01b815d7905de3566c4329b57e131f854ec8105dbbbc"
+        "manifest.json": "4885168bb6559acaef5a34c29dc810e4a7bac96cd7f444877728f1eb27b8da62",
+        "main.js": "2d9e5d3fff9086a23c928aaa8ca8d53d9e2d899b2d449f2e0b9d08b65dc12210"
       }
     },
     {
@@ -74,15 +74,15 @@
     {
       "id": "hanxiaoquan",
       "name": "韩小圈",
-      "version": "0.0.0.1",
+      "version": "0.0.0.2",
       "description": "韩剧 · 韩国电影 · 综艺动漫",
       "api": 1,
       "adult": false,
       "repo": "simple0907/HGhubK-releases",
-      "tag": "v0.0.0.1",
+      "tag": "v0.0.0.10",
       "sha256": {
-        "manifest.json": "c8cb1bdc705c6ce7680d4c71b13158d520e083c8fa4b809b6eab81e6d46ea014",
-        "main.js": "fb5237db127315994456dac11bd392867cf3d24beab2cfc17f1d0b6cc2be6f05"
+        "manifest.json": "6dddd3c1b15545dae1566bd04cdc8a73ee3b87629eae09e06cbdb173b20144f3",
+        "main.js": "c3df64676aebe0d4fda2ab5bd8ef01d33d1d8a91c699cc64adbcdfa996d1b160"
       }
     },
     {

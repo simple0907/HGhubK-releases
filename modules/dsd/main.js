@@ -471,6 +471,10 @@ function parseCards(document, pageUrl, categoryName) {
     if (htmlFirstClass(card, "video-item-tag-is-vip", "vip-tag") !== null) {
       drama.vip = true;
     }
+    const durationText = htmlText(htmlFirstClass(card, "video-item-tag-duration", "duration"));
+    if (durationText !== "" && /^\d{1,2}:\d{2}(:\d{2})?$/.test(durationText)) {
+      drama.durationText = durationText;
+    }
     items.push(drama);
     if (items.length > 500) {
       throw new Error("帝果目录条目过多");

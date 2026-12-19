@@ -184,12 +184,21 @@ function infoFields(body) {
   const fields = {};
   for (const match of body.matchAll(infoItemPattern)) {
     const label = match[1].trim().replace(/：$/, "").trim();
-    const value = clean(match[2]);
+    const value = clipFieldValue(clean(match[2]));
     if (label !== "" && value !== "" && !fields[label]) {
       fields[label] = value;
     }
   }
   return fields;
+}
+
+function clipFieldValue(value) {
+  if (Array.from(value).length <= 40) return value;
+  const cut = value.search(/\s+[A-Z][A-Za-z]{3,}\s+\S/);
+  if (cut > 0) {
+    return value.slice(0, cut).trim();
+  }
+  return truncate(value, 40);
 }
 
 function pickPlaylist(body, sourceId) {

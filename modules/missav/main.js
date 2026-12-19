@@ -1,25 +1,21 @@
-const siteBaseUrl = "https://missav.ai";
-const siteCandidates = [
-  "https://missav.ai",
-  "https://missav.ws",
-  "https://missav.live",
-  "https://missav.fans",
-  "https://missav.media",
-];
+const siteBaseUrl = "https://missav.live";
 const userAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36";
 const channel = "MissAV";
 
 const slugPattern = /^[a-z0-9][a-z0-9._-]{0,127}$/;
+const cardPattern = /\/(?:dm[0-9]+\/)?cn\/([a-z0-9][a-z0-9._-]{0,127})\/?$/;
+const genrePattern = /\/(?:dm[0-9]+\/)?cn\/genres\/([^/?#]+)\/?$/;
 const pagePattern = /[?&]page=([0-9]{1,7})/;
-const mediaPattern = /https?:\/\/[^\s"'<>\\]+\.m3u8[^\s"'<>\\]*/g;
+// 女优页 /cn/actresses/{名字} 与片商页 /cn/makers/{名字}；
+// 注意导航里的 /cn/actresses（女优一览）没有名字段，不会误匹配。
+const actressPattern = /\/(?:dm[0-9]+\/)?cn\/actresses\/([^/?#]+)\/?$/;
+const makerPattern = /\/(?:dm[0-9]+\/)?cn\/makers\/([^/?#]+)\/?$/;
+// 播放地址挂在「任意 CDN 域 / UUID / playlist.m3u8（或 NNNp/）」下。站点会更换 CDN 域名，
+// 写死 surrit.com 后在换域当天就整站解析失败（「未解析到播放地址」），所以按结构匹配，
+// 命中多条时再优先挑 surrit.com 主域。
+const videoUrlPattern =
+  /(https?:\/\/(?:[a-z0-9-]+\.)*([a-z0-9-]+(?:\.[a-z0-9-]+)+))\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/(?:playlist\.m3u8|\d{3,4}p\/)/i;
 const packedPattern = /eval\(function\(p,a,c,k,e,d\)\{.*?\}\('((?:[^'\\]|\\.)*)',([0-9]+),([0-9]+),'((?:[^'\\]|\\.)*)'\.split\('\|'\)/gs;
-const languageSegments = ["cn", "en", "ja", "ko", "ms", "th", "tw"];
-const reservedSlugs = [
-  "new", "release", "genres", "actresses", "makers", "search", "vip", "site", "playlists",
-  "saved", "login", "logout", "register", "today-hot", "weekly-hot", "monthly-hot",
-  "chinese-subtitle", "english-subtitle", "uncensored-leak", "vr", "articles", "about",
-  "terms", "privacy", "dmca", "contact", "random", "ranking", "rankings", "actresses-ranking",
-];
 
 function truncate(text, limit) {
   const trimmed = text.trim();
@@ -120,14 +116,6 @@ function pathEscape(text) {
     .replace(/%(?:24|26|2B|2C|3A|3B|3D|40)/g, (escaped) => kept[escaped]);
 }
 
-function decodeText(text) {
-  try {
-    return decodeURIComponent(text);
-  } catch (error) {
-    return text;
-  }
-}
-
 function htmlTree(body) {
   if (body.length > 4 << 20) {
     throw new Error("站源页面过大");
@@ -197,51 +185,33 @@ function validCategory(category) {
   return category.length <= 96 && !/[/\\?#\x00\r\n]/.test(category);
 }
 
-function coverAddress(raw, base) {
+function coverAddress(raw) {
   raw = String(raw || "").trim();
   if (raw === "" || raw.startsWith("data:")) {
     return "";
   }
-  const parsed = parseAddress(resolveUrl(base || siteBaseUrl + "/", raw));
+  const parsed = parseAddress(resolveUrl(siteBaseUrl + "/", raw));
   if (!parsed || (parsed.scheme !== "https" && parsed.scheme !== "http") || parsed.hostname === "" || parsed.userInfo) {
     return "";
   }
   return parsed.href;
 }
 
-function contentSegments(href) {
+function pathMatch(href, pattern) {
   const parsed = parseAddress(String(href || "").trim());
   if (!parsed) {
-    return [];
+    return "";
   }
-  const segments = String(parsed.path || "").split("/").filter((segment) => segment !== "");
-  if (segments.length > 0 && /^dm[0-9]+$/.test(segments[0])) {
-    segments.shift();
-  }
-  if (segments.length > 0 && languageSegments.includes(segments[0].toLowerCase())) {
-    segments.shift();
-  }
-  return segments;
+  const match = parsed.path.match(pattern);
+  return match ? match[1] : "";
 }
 
 function cardSlug(href) {
-  const segments = contentSegments(href);
-  if (segments.length !== 1) {
-    return "";
-  }
-  const slug = segments[0].trim();
-  if (!slugPattern.test(slug) || reservedSlugs.includes(slug.toLowerCase())) {
-    return "";
-  }
-  return slug;
+  return pathMatch(href, cardPattern);
 }
 
 function genreSlug(href) {
-  const segments = contentSegments(href);
-  if (segments.length !== 2 || segments[0].toLowerCase() !== "genres") {
-    return "";
-  }
-  return decodeText(segments[1]).trim();
+  return pathMatch(href, genrePattern).trim();
 }
 
 function metadataOf(document) {
@@ -293,7 +263,14 @@ function cardImage(card) {
   return fallback;
 }
 
-function parseCards(document, base) {
+// 一本道厂牌页里同一部片会被站点列两次：一次用 pondo-092426_001，一次用裸编号
+// 092426_001，封面和时长完全一样。按去掉厂牌前缀后的编号归一化去重，只合并这类
+// 明确重复，其他厂牌/编号不受影响。
+function cardDedupeKey(slug) {
+  return slug.startsWith("pondo-") ? slug.slice("pondo-".length) : slug;
+}
+
+function parseCards(document) {
   const cards = htmlNodes(document, (node) => node.tag === "div" && htmlClass(node, "thumbnail") && htmlClass(node, "group"));
   const items = [];
   const seen = new Set();
@@ -308,7 +285,8 @@ function parseCards(document, base) {
         break;
       }
     }
-    if (slug === "" || seen.has(slug)) {
+    const dedupeKey = cardDedupeKey(slug);
+    if (slug === "" || seen.has(dedupeKey)) {
       continue;
     }
     const image = cardImage(card);
@@ -319,12 +297,14 @@ function parseCards(document, base) {
     if (title === "") {
       title = slug.toUpperCase();
     }
-    if (image === null && title === slug.toUpperCase()) {
-      continue;
-    }
-    const cover = image === null ? "" : coverAddress(firstNonEmpty(htmlAttr(image, "data-src"), htmlAttr(image, "src")), base);
-    const badge = htmlNodes(card, (node) => node.tag === "span" && htmlClass(node, "absolute") && (htmlClass(node, "bottom-1") || htmlClass(node, "left-1")))[0];
-    seen.add(slug);
+    const cover = image === null ? "" : coverAddress(firstNonEmpty(htmlAttr(image, "data-src"), htmlAttr(image, "src")));
+    // 卡片右下角的时长角标（2:15:53）。列表里没有清晰度/集数，所以 badge 留空，
+    // 只把时长交给 durationText，由封面组件显示在右下角。
+    const duration = htmlNodes(
+      card,
+      (node) => node.tag === "span" && htmlClass(node, "absolute") && htmlClass(node, "bottom-1") && htmlClass(node, "right-1"),
+    )[0];
+    seen.add(dedupeKey);
     items.push({
       id: host.dramaId(slug),
       source: host.source,
@@ -335,7 +315,8 @@ function parseCards(document, base) {
       coverUrl: cover,
       channelName: channel,
       categoryName: "视频",
-      remark: truncate(badge ? htmlText(badge) : "", 32),
+      durationText: truncate(duration ? htmlText(duration) : "", 12),
+      remark: truncate(duration ? htmlText(duration) : "", 12),
     });
   }
   return items;
@@ -348,11 +329,47 @@ function hasMorePages(document, page) {
     if (match) {
       maxPage = Math.max(maxPage, parseInt(match[1], 10));
     }
-    if (htmlAttr(anchor, "rel") === "next") {
-      return true;
-    }
   }
   return maxPage > page;
+}
+
+function actressSlug(href) {
+  return pathMatch(href, actressPattern);
+}
+
+function makerSlug(href) {
+  return pathMatch(href, makerPattern);
+}
+
+/// 详情页里的女优名（界面上是 <a href="…/cn/actresses/花守夏歩">花守夏歩</a>）
+/// /cn/actresses/ 下有排行、总览这类非具体女优的页面，要跳过
+const ACTRESS_RESERVED = ["ranking", "new", "popular", "all", "tags", "debut"];
+
+function actressesOf(document) {
+  const out = [];
+  let leadPath = "";
+  for (const anchor of htmlNodes(document, tagged("a"))) {
+    const href = htmlAttr(anchor, "href");
+    const slug = actressSlug(href);
+    if (slug === "" || ACTRESS_RESERVED.indexOf(slug.toLowerCase()) >= 0) continue;
+    // 站点把名字写成「花守夏步 (花守夏歩)」（简体 + 繁体），只留主名
+    let text = htmlText(anchor).replace(/\s*\([^)]*\)\s*$/, "").trim();
+    if (text === "" || out.indexOf(text) >= 0 || Array.from(text).length > 48) continue;
+    out.push(text);
+    if (leadPath === "") leadPath = href;
+    if (out.length >= 8) break;
+  }
+  return { names: out, leadPath: leadPath };
+}
+
+/// 片商（发行商）名，取第一个
+function makerOf(document) {
+  for (const anchor of htmlNodes(document, tagged("a"))) {
+    if (makerSlug(htmlAttr(anchor, "href")) === "") continue;
+    const text = htmlText(anchor);
+    if (text !== "" && Array.from(text).length <= 48) return text;
+  }
+  return "";
 }
 
 function tagsOf(document) {
@@ -390,7 +407,7 @@ function symbol(index, radix) {
 function unpack(match) {
   const radix = parseInt(match[2], 10);
   const count = parseInt(match[3], 10);
-  if (!(radix >= 2 && radix <= 64) || !(count >= 1 && count <= 2048)) {
+  if (!(radix >= 2 && radix <= 64) || !(count >= 1 && count <= 1024)) {
     return "";
   }
   let payload = match[1].replace(/\\'/g, "'").replace(/\\\\/g, "\\");
@@ -405,150 +422,178 @@ function unpack(match) {
   return payload;
 }
 
-function mediaScore(address) {
-  let score = /surrit\.com/i.test(address) ? 100000 : 0;
-  if (/\/playlist\.m3u8(?:[?#]|$)/i.test(address)) {
-    score += 10000;
-  }
-  const quality = address.match(/\/(\d{3,4})p\//);
-  return score + (quality ? parseInt(quality[1], 10) : 1);
+function hostNameAllowed(hostname) {
+  return /^(?:surrit\.com|(?:[a-z0-9-]+\.)*mrstcdn\.store)$/.test(hostname);
 }
 
-function mediaCandidates(body) {
-  body = String(body || "");
+function mediaAddress(body) {
   const found = [];
-  const add = (raw) => {
-    const address = String(raw || "").replace(/\\\//g, "/").trim();
-    if (address !== "" && found.indexOf(address) < 0) {
-      found.push(address);
+  const collect = (text) => {
+    const scan = new RegExp(videoUrlPattern.source, "gi");
+    let match = scan.exec(String(text || ""));
+    while (match !== null) {
+      const hostname = match[2].toLowerCase();
+      if (hostNameAllowed(hostname)) {
+        const address = match[1] + "/" + match[3].toLowerCase() + "/playlist.m3u8";
+        if (!found.includes(address)) {
+          found.push(address);
+        }
+      }
+      match = scan.exec(String(text || ""));
     }
   };
-  for (const address of body.match(mediaPattern) || []) {
-    add(address);
-  }
   for (const match of body.matchAll(packedPattern)) {
-    for (const address of unpack(match).match(mediaPattern) || []) {
-      add(address);
-    }
+    collect(unpack(match));
   }
+  collect(body);
   if (found.length === 0) {
-    const uuid = body.match(/surrit\.com\\?\/([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})/i);
-    if (uuid) {
-      add("https://surrit.com/" + uuid[1] + "/playlist.m3u8");
-    }
+    return "";
   }
-  return found.sort((left, right) => mediaScore(right) - mediaScore(left));
+  const main = found.find((address) => /^https?:\/\/surrit\.com\//i.test(address));
+  return main || found[0];
 }
 
-function rememberSite(base) {
+// 无码厂牌是站点导航「观看日本 AV → 无码影片」下的独立入口，路径是 /cn/{slug}，
+// 不在 /cn/genres 里，所以 categories() 抓不到。逐个 curl 验证过：每个都是
+// HTTP 200 + 12 张真实卡片、?page=1/2 内容不重叠、卡片 slug 符合 slugPattern。
+// id 用厂牌 slug（全是小写字母数字，不与 genres 的中文 slug 冲突）。
+const UNCENSORED_SITES = [
+  // 「无码流出」(uncensored-leak) 已由 manifest 里的同名榜单提供，且榜单和
+  // 分类在首页是同一排 tab；再加一个同名分类会出现两个入口，故不重复添加。
+  { id: "fc2", name: "FC2" },
+  { id: "heyzo", name: "HEYZO" },
+  { id: "tokyohot", name: "东京热" },
+  { id: "1pondo", name: "一本道" },
+  { id: "caribbeancom", name: "Caribbeancom" },
+  { id: "caribbeancompr", name: "Caribbeancompr" },
+  { id: "10musume", name: "10musume" },
+  { id: "pacopacomama", name: "pacopacomama" },
+  { id: "gachinco", name: "Gachinco" },
+  { id: "xxxav", name: "XXX-AV" },
+  { id: "marriedslash", name: "人妻斩" },
+  { id: "naughty4610", name: "顽皮 4610" },
+  { id: "naughty0930", name: "顽皮 0930" },
+];
+
+const UNCENSORED_IDS = new Set(UNCENSORED_SITES.map((entry) => entry.id));
+
+// 预拉 master 并解析各档位：模块侧一次性拿到 1080/720/480 的具体地址，
+// 播放器不用再为了「选档」多跑一次请求，卡了也能直接切档位。
+function playlistLevels(master, referer) {
+  let playlist = "";
+  let base = master;
   try {
-    if (host.loadState("site") !== base) {
-      host.saveState("site", base);
-    }
-  } catch (error) {
-  }
-}
-
-function siteBases() {
-  let remembered = "";
-  try {
-    remembered = String(host.loadState("site") || "").trim();
-  } catch (error) {
-    remembered = "";
-  }
-  const bases = [];
-  if (siteCandidates.includes(remembered)) {
-    bases.push(remembered);
-  }
-  for (const base of siteCandidates) {
-    if (!bases.includes(base)) {
-      bases.push(base);
-    }
-  }
-  return bases;
-}
-
-function challengePage(body) {
-  const head = String(body || "").slice(0, 4096).toLowerCase();
-  return head.includes("just a moment") || head.includes("cf-chl") || head.includes("challenge-platform") ||
-    head.includes("attention required") || head.includes("请稍候") || head.includes("檢查您的瀏覽器");
-}
-
-function fetchPage(paths, accept) {
-  const bases = siteBases();
-  let lastError = null;
-  for (const base of bases) {
-    for (const path of paths) {
-      let response;
-      try {
-        response = host.fetchText({ url: base + path, referer: base + "/", userAgent });
-      } catch (error) {
-        lastError = error;
-        const status = Number(error && error.status) || 0;
-        if (status >= 400 && status < 500 && status !== 429) {
-          continue;
-        }
-        break;
+    const result = host.fetchPlaylist({ url: master, referer: referer });
+    if (result) {
+      playlist = result.playlist ? String(result.playlist) : "";
+      if (result.url) {
+        base = String(result.url);
       }
-      const body = String((response && response.body) || "");
-      if (body.trim() === "" || challengePage(body) || (accept && !accept(body))) {
-        lastError = new Error("MissAV 页面内容异常，请稍后重试或更换网络");
-        continue;
-      }
-      rememberSite(base);
-      return { base, url: base + path, body };
     }
+  } catch (_) {
+    playlist = "";
   }
-  throw lastError || new Error("MissAV 无法连接");
+  if (playlist.indexOf("#EXTM3U") < 0) {
+    return [];
+  }
+  const levels = [];
+  let quality = 0;
+  for (const raw of playlist.replace(/\r/g, "").split("\n")) {
+    const line = raw.trim();
+    if (line.indexOf("#EXT-X-STREAM-INF:") === 0) {
+      const resolution = line.match(/RESOLUTION=\d+x(\d+)/);
+      quality = resolution ? Number(resolution[1]) : 0;
+      continue;
+    }
+    if (line === "" || line.charAt(0) === "#") {
+      continue;
+    }
+    let url = "";
+    try {
+      url = host.resolveUrl(base, line);
+    } catch (_) {
+      url = "";
+    }
+    if (url !== "") {
+      levels.push({ url: url, quality: quality });
+    }
+    quality = 0;
+  }
+  levels.sort((left, right) => right.quality - left.quality);
+  return levels;
+}
+
+function fetchDocument(address) {
+  return htmlTree(host.fetchText({ url: address, referer: siteBaseUrl + "/", userAgent }).body);
+}
+
+/// App 点「作者/女优」时调用：女优作品页 /cn/actresses/{名字}，支持 ?page=N
+function authorPage(authorId, authorName, page) {
+  const name = String(authorName || authorId || "").trim();
+  if (name === "" || name.length > 64) {
+    return { items: [], hasMore: false, warning: "该女优没有可访问的作品页" };
+  }
+  const p = Number(page || 1) < 1 ? 1 : Number(page || 1);
+  const address = siteBaseUrl + "/cn/actresses/" + pathEscape(name) + "?page=" + p;
+  const document = fetchDocument(address);
+  const items = parseCards(document);
+  return { items: items, hasMore: hasMorePages(document, p) };
 }
 
 function fetchCatalogPage(page, category, query) {
   if (page < 1 || page > 1000000 || query.length > 256 || !validCategory(category)) {
     throw new Error("MissAV 目录查询参数无效");
   }
-  const suffix = "?page=" + page;
-  let paths;
+  let address = siteBaseUrl + "/cn/new";
   if (query !== "") {
-    const escaped = pathEscape(query);
-    paths = ["/cn/search/" + escaped + suffix, "/search/" + escaped + suffix];
+    address = siteBaseUrl + "/cn/search/" + pathEscape(query);
+  } else if (UNCENSORED_IDS.has(category)) {
+    // 无码厂牌是独立路径 /cn/{slug}，不是 /cn/genres/{slug}。
+    address = siteBaseUrl + "/cn/" + pathEscape(category);
   } else if (category !== "") {
-    const escaped = pathEscape(category);
-    paths = ["/cn/genres/" + escaped + suffix, "/genres/" + escaped + suffix];
-  } else {
-    paths = ["/cn/new" + suffix, "/new" + suffix, "/" + suffix];
+    address = siteBaseUrl + "/cn/genres/" + pathEscape(category);
   }
-  let lastError = null;
-  let emptyPage = false;
-  for (const path of paths) {
-    let pageResult;
-    try {
-      pageResult = fetchPage([path], (body) => body.includes("thumbnail"));
-    } catch (error) {
-      lastError = error;
-      continue;
-    }
-    const document = htmlTree(pageResult.body);
-    const items = parseCards(document, pageResult.base);
-    if (items.length > 0) {
-      return { items, hasMore: hasMorePages(document, page) };
-    }
-    emptyPage = true;
+  const document = fetchDocument(address + "?page=" + page);
+  const items = parseCards(document);
+  const hasMore = hasMorePages(document, page);
+  if (items.length === 0 && (hasMore || (page === 1 && query === "" && category === ""))) {
+    throw new Error("MissAV 未返回应有的目录页，请重试");
   }
-  if (emptyPage) {
-    if (page === 1 && query === "" && category === "") {
-      throw new Error("MissAV 未返回应有的目录页，请重试");
-    }
-    return { items: [], hasMore: false };
+  return { items, hasMore };
+}
+
+// 排行榜：四个榜的路径固定，分页走 ?page=N（实测 ?page=1/2 都返回 12 张卡片）。
+const BOARDS = {
+  "missav-today": "/cn/today-hot",
+  "missav-weekly": "/cn/weekly-hot",
+  "missav-monthly": "/cn/monthly-hot",
+  "missav-uncensored": "/cn/uncensored-leak",
+};
+
+function rankingPage(boardId, page) {
+  const id = String(boardId === undefined || boardId === null ? "" : boardId).trim();
+  const path = BOARDS[id];
+  if (!path) {
+    throw new Error("未知榜单 " + id);
   }
-  throw lastError || new Error("MissAV 无法连接");
+  const index = Math.max(1, Math.min(Math.floor(Number(page) || 1), 1000000));
+  const document = fetchDocument(siteBaseUrl + path + "?page=" + index);
+  const items = parseCards(document);
+  return {
+    boardId: id,
+    page: index,
+    items: items.map((drama, cursor) => ({ rank: cursor + 1, drama: drama })),
+    hasMore: items.length > 0 && hasMorePages(document, index),
+  };
 }
 
 module.exports = {
   validCategory,
+  rankingPage,
+  author: authorPage,
 
   categories() {
-    const pageResult = fetchPage(["/cn/genres", "/genres"], (body) => body.includes("genres"));
-    const document = htmlTree(pageResult.body);
+    const document = fetchDocument(siteBaseUrl + "/cn/genres");
     const order = [];
     const names = {};
     for (const anchor of htmlNodes(document, tagged("a"))) {
@@ -560,6 +605,10 @@ module.exports = {
       if (name === "") {
         continue;
       }
+      // VR 是设备专属内容，手机上无片可播，直接不出现在分类里。
+      if (slug === "VR" || name.trim().toUpperCase() === "VR") {
+        continue;
+      }
       if (!Object.prototype.hasOwnProperty.call(names, slug)) {
         names[slug] = name;
         order.push(slug);
@@ -567,7 +616,14 @@ module.exports = {
         names[slug] = name;
       }
     }
-    return order.slice(0, 200).map((slug) => ({ id: slug, name: truncate(names[slug], 48) }));
+    // 无码厂牌不在 /cn/genres 里，单独补进来，放在最前（用户点名的入口优先可见）。
+    const featured = UNCENSORED_SITES.map((entry) => ({ id: entry.id, name: truncate(entry.name, 48) }));
+    const seen = new Set(featured.map((entry) => entry.id));
+    const rest = order
+      .filter((slug) => !seen.has(slug))
+      .slice(0, 200)
+      .map((slug) => ({ id: slug, name: truncate(names[slug], 48) }));
+    return [...featured, ...rest];
   },
 
   catalogPage(page, category) {
@@ -586,15 +642,15 @@ module.exports = {
     if (!slugPattern.test(sourceId)) {
       throw new Error("MissAV 视频 ID 无效");
     }
-    const pageResult = fetchPage(["/cn/" + sourceId, "/" + sourceId], (body) => body.includes("og:title") || body.includes("og:image"));
-    const document = htmlTree(pageResult.body);
+    const pageUrl = siteBaseUrl + "/cn/" + sourceId;
+    const document = fetchDocument(pageUrl);
     const metadata = metadataOf(document);
     const title = firstNonEmpty(heading(document), metadata["og:title"], metadata["twitter:title"]);
     if (title === "") {
       throw new Error("MissAV 详情缺少视频标题");
     }
     const description = firstNonEmpty(metadata["og:description"], metadata["description"]);
-    const cover = coverAddress(firstNonEmpty(metadata["og:image"], metadata["twitter:image"], poster(document)), pageResult.base);
+    const cover = coverAddress(firstNonEmpty(metadata["og:image"], metadata["twitter:image"], poster(document)));
     const drama = {
       id: host.dramaId(sourceId),
       source: host.source,
@@ -612,37 +668,56 @@ module.exports = {
       totalEpisode: 1,
       episodeCount: 1,
     };
+    // 女优 / 片商：站点详情页有 /cn/actresses/{名字} 和 /cn/makers/{名字} 链接
+    const actresses = actressesOf(document);
+    if (actresses.names.length > 0) {
+      drama.actors = actresses.names;
+      drama.author = actresses.names[0];
+      // authorId 用女优名（该站女优页就是以名字作路径）
+      drama.authorId = actresses.names[0];
+      if (actresses.leadPath !== "") drama.authorUrl = actresses.leadPath;
+    }
+    const maker = makerOf(document);
+    if (maker !== "") drama.maker = maker;
     const chapter = {
       id: host.chapterId(sourceId, sourceId),
       source: host.source,
       title: "正片",
       currentEpisode: 1,
       videoUrl: "missav-play://" + sourceId,
-      pageUrl: pageResult.url,
-      referer: pageResult.url,
+      pageUrl,
+      referer: pageUrl,
     };
     return { drama, chapters: [chapter] };
   },
 
   resolveMedia(task) {
     const dramaPrefix = host.source + ":";
-    const sourceId = String(task.dramaId || "").startsWith(dramaPrefix) ? task.dramaId.slice(dramaPrefix.length).trim() : "";
-    if (!slugPattern.test(sourceId) || !String((task.chapter && task.chapter.id) || "").startsWith(host.chapterId(sourceId, ""))) {
+    const sourceId = task.dramaId.startsWith(dramaPrefix) ? task.dramaId.slice(dramaPrefix.length).trim() : "";
+    if (!slugPattern.test(sourceId) || !task.chapter.id.startsWith(host.chapterId(sourceId, ""))) {
       throw new Error("MissAV 播放分集信息无效，请刷新详情");
     }
-    const pageResult = fetchPage(["/cn/" + sourceId, "/" + sourceId], (body) => body.includes("surrit") || body.includes(".m3u8"));
-    const candidates = mediaCandidates(pageResult.body);
-    if (candidates.length === 0) {
+    const pageUrl = siteBaseUrl + "/cn/" + sourceId;
+    const body = host.fetchText({ url: pageUrl, referer: siteBaseUrl + "/", userAgent }).body;
+    const address = mediaAddress(body);
+    if (address === "") {
       throw new Error("MissAV 页面里未解析到播放地址");
     }
-    let lastError = null;
-    for (const address of candidates) {
-      try {
-        return host.prepareWebMedia({ url: address, referer: pageResult.url }, channel);
-      } catch (error) {
-        lastError = error;
-      }
+    const levels = playlistLevels(address, pageUrl);
+    if (levels.length === 0) {
+      // 拉不到档位时退回旧路径：交给 App 自己拉 master，至少不会播不了。
+      return host.prepareWebMedia({ url: address, referer: pageUrl }, channel);
     }
-    throw lastError || new Error("MissAV 播放地址不可用，请重试");
+    const variants = levels.map((level) => ({
+      url: level.url,
+      referer: pageUrl,
+      quality: level.quality,
+    }));
+    return {
+      url: levels[0].url,
+      referer: pageUrl,
+      quality: levels[0].quality,
+      variants: variants,
+    };
   },
 };

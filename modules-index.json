@@ -102,14 +102,14 @@
     {
       "id": "hongguo",
       "name": "红果",
-      "version": "0.0.0.2",
+      "version": "1.0.10",
       "description": "短剧 · 漫剧 · AI 剧 · 听书",
       "api": 1,
       "adult": false,
       "repo": "simple0907/HGhubK-releases",
       "tag": "v0.0.0.6",
       "sha256": {
-        "manifest.json": "ebb4210bef3095a7d8eec5423ea1bb7d26a68e269526e9efed8f818cba6ab53e",
+        "manifest.json": "284058cb3f34515be2d267991994ba6e26854ec1ce7cfbff0d931b8a08bd8a50",
         "main.js": "8a238ed5e4722b5abac6eb37893b2433d10db1c70e74a113ef4796dbe6ea661c"
       }
     },
